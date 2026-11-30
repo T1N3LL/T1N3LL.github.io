@@ -14,6 +14,7 @@
   <meta property="og:description" content="Software Design student at TH Aschaffenburg. Selected projects, case studies and contact details.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/brand/rtm-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/rtm-icon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/brand/rtm-icon-180.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +51,7 @@
           <span class="trigger-label">Appearance</span>
         </button>
         <button type="button" class="menu-toggle needs-js" aria-expanded="false" aria-controls="primary-nav">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="icon-open" d="M4 7h16M4 12h16M4 17h16"/><path class="icon-close" d="M6 6l12 12M18 6L6 18"/></svg>
           <span class="trigger-label">Menu</span>
         </button>
         <a class="nav-contact" href="mailto:rinellmasango@gmail.com" data-for="thoughtful modern creative">Say hello <span aria-hidden="true">↗</span></a>
@@ -89,7 +90,22 @@
           </ul>
           <p class="hero-footnote" data-for="thoughtful modern creative">Design × development · Java · Python · web experiences</p>
         </div>
-        <div class="hero-art" data-for="thoughtful modern creative" role="img" aria-label="Decorative illustration of a software interface (not a real application screenshot)">
+        <div class="hero-spec" data-for="modern">
+          <div class="spec-bar" aria-hidden="true"><i></i><i></i><i></i><span>profile.json</span></div>
+          <dl>
+            <div><dt>name</dt><dd>Rinell Masango</dd></div>
+            <div><dt>role</dt><dd>Software Design student</dd></div>
+            <div><dt>university</dt><dd>TH Aschaffenburg</dd></div>
+            <div><dt>location</dt><dd>Germany</dd></div>
+            <div><dt>languages</dt><dd>Java · Python · SQL · HTML/CSS</dd></div>
+            <div><dt>interests</dt><dd>Human-centred interfaces · full-stack · testing</dd></div>
+            <div><dt>status</dt><dd class="spec-ok">Open to internships</dd></div>
+          </dl>
+        </div>
+        <div class="hero-stickers" data-for="creative" aria-hidden="true">
+          <span class="sticker s1">Java</span><span class="sticker s2">Python</span><span class="sticker s3">UX ✦ code</span><span class="sticker s4">React</span><span class="sticker s5">✳</span>
+        </div>
+        <div class="hero-art" data-for="thoughtful" role="img" aria-label="Decorative illustration of a software interface (not a real application screenshot)">
           <div class="art-stage"></div><div class="art-halo"></div><div class="art-orbit"></div>
           <div class="art-doodle" aria-hidden="true">✳</div>
           <div class="art-window" aria-hidden="true">
@@ -127,27 +143,27 @@
         </div>
 
         <div class="project-grid">
-          <article class="project-card reveal">
+          <article class="project-card is-featured reveal">
             <div class="project-art" data-for="thoughtful modern creative" aria-hidden="true"><div class="security-ui"><div class="security-nav">▣ &nbsp; Security overview</div><div class="security-ui-inner"><span class="sec-title">Findings at a glance</span><div class="security-numbers"><i></i><i></i><i></i><i></i></div><div class="security-bars"><i style="--h:37%"></i><i style="--h:59%"></i><i style="--h:45%"></i><i style="--h:83%"></i><i style="--h:50%"></i><i style="--h:70%"></i></div></div></div><span class="art-floating">FastAPI · Security</span></div>
             <div class="project-top" data-for="classic" aria-hidden="true"><span class="project-icon">🛡️</span><span class="project-arrow">↗</span></div>
             <div class="project-body">
-              <p class="project-meta">Security / Group project</p>
+              <p class="project-meta">Security / Team project</p>
               <h3 class="project-title"><a class="project-link" href="projects/vulnerability-dashboard/">Vulnerability Dashboard</a></h3>
-              <p class="project-description">Different security scanners, one clearer picture. A web dashboard that brings findings from multiple scanning tools into a unified view.</p>
+              <p class="project-description">Different security scanners, one clearer picture. Normalises reports from eight scanner formats and classifies every finding by severity and STRIDE threat category.</p>
               <div class="project-bottom"><ul class="project-tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>Docker</li></ul><span class="project-action" aria-hidden="true">Read story <span class="arrow">↗</span></span></div>
             </div>
           </article>
-          <article class="project-card reveal">
+          <article class="project-card is-featured reveal">
             <div class="project-art" data-for="thoughtful modern creative" aria-hidden="true"><div class="game-board"><span>×</span><span>○</span><span>×</span><span>○</span><span>×</span><span>○</span><span>○</span><span>×</span><span>×</span></div></div>
             <div class="project-top" data-for="classic" aria-hidden="true"><span class="project-icon">🎮</span><span class="project-arrow">↗</span></div>
             <div class="project-body">
-              <p class="project-meta">Web development / Interactive</p>
+              <p class="project-meta">Real-time web / Team project</p>
               <h3 class="project-title"><a class="project-link" href="projects/tic-tac-toe/">Tic-Tac-Toe</a></h3>
-              <p class="project-description">A familiar game with a modern web stack — combining a React interface, shared types, server-side logic and unit tests.</p>
-              <div class="project-bottom"><ul class="project-tags" aria-label="Technologies"><li>React</li><li>TypeScript</li><li>Node.js</li><li>Vitest</li></ul><span class="project-action" aria-hidden="true">Read story <span class="arrow">↗</span></span></div>
+              <p class="project-description">A real-time two-player game: each player joins from their own device and moves sync instantly over WebSockets. React, Node.js, shared TypeScript types and 25 unit tests.</p>
+              <div class="project-bottom"><ul class="project-tags" aria-label="Technologies"><li>TypeScript</li><li>React</li><li>WebSockets</li><li>Vitest</li></ul><span class="project-action" aria-hidden="true">Read story <span class="arrow">↗</span></span></div>
             </div>
           </article>
-          <article class="project-card reveal">
+          <article class="project-card is-secondary reveal">
             <div class="project-art" data-for="thoughtful modern creative" aria-hidden="true"><div class="book-objects"><span style="--h:135px;--book:#52755C">J</span><span style="--h:162px;--book:#B98268">O</span><span style="--h:119px;--book:#526A87">P</span></div></div>
             <div class="project-top" data-for="classic" aria-hidden="true"><span class="project-icon">📚</span><span class="project-arrow">↗</span></div>
             <div class="project-body">
@@ -157,7 +173,7 @@
               <div class="project-bottom"><ul class="project-tags" aria-label="Technologies"><li>Java</li><li>OOP</li><li>Collections</li></ul><span class="project-action" aria-hidden="true">Read story <span class="arrow">↗</span></span></div>
             </div>
           </article>
-          <article class="project-card reveal">
+          <article class="project-card is-secondary reveal">
             <div class="project-art" data-for="thoughtful modern creative" aria-hidden="true"><div class="mini-browser"><div class="mini-browser-top"><svg class="rtm-logo" viewBox="0 0 94 40" aria-hidden="true" focusable="false"><path class="rtm-letters" fill-rule="evenodd" d="M0 4h15a10 10 0 0 1 0 20H6v12H0zM6 10v8h9a4 4 0 0 0 0-8z"/><path class="rtm-accent" d="M12 24h7l8 12h-7z"/><path class="rtm-letters" d="M32 4h24v6H47v26h-6V10h-9zM62 4h7.5L78 19l8.5-15H94v32h-6V15.5L81 27h-6l-7-11.5V36h-6z"/></svg> / portfolio</div><div class="mini-browser-lines"><i style="--w:78%"></i><i style="--w:58%"></i><i style="--w:87%;height:5px;background:#E6C9B9"></i></div><div class="mini-browser-bottom"><i></i><i></i><i></i><i></i></div></div></div>
             <div class="project-top" data-for="classic" aria-hidden="true"><span class="project-icon">💻</span><span class="project-arrow">↗</span></div>
             <div class="project-body">

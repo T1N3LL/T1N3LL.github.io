@@ -39,6 +39,8 @@ html:not(.js) .needs-js { display: none !important; }
 .studio-trigger, .menu-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; font: inherit; }
 .studio-trigger svg, .menu-toggle svg { width: 16px; height: 16px; flex: none; }
 .menu-toggle { display: none; }
+.menu-toggle .icon-close, .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+.menu-toggle[aria-expanded="true"] .icon-close { display: inline; }
 
 @media (max-width: 760px) {
   .menu-toggle { display: inline-flex; }
