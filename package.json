@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node scripts/serve.mjs 8000",
     "test": "node --test \"tests/*.test.js\"",
-    "test:browser": "node tests/browser-smoke.mjs",
+    "test:browser": "node tests/browser-smoke.mjs && node tests/layout-regression.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "audit:contrast": "node scripts/contrast-audit.mjs",
     "render:icons": "node scripts/render-icons.mjs"

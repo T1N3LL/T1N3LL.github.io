@@ -35,8 +35,13 @@ Stop the server with `Ctrl+C`.
 
 ```bash
 npm test               # unit + static checks (theme logic, links, recruiter URLs, no placeholders)
-npm run test:browser   # real headless Chrome/Edge: all four themes, persistence, ?theme= links,
-                       # dialog, copy link, reset, CV/XING behaviour, mobile menu, 320px layout, 404
+npm run test:browser   # real headless Chrome/Edge:
+                       #  • smoke: all four themes, persistence, ?theme= links, dialog, copy link, reset,
+                       #    CV/XING behaviour, mobile menu, case-study images, 404
+                       #  • layout regression: every page × theme at 320 / 390 / 1440 px — measures real
+                       #    element boxes (not just page scroll width, which overflow-x:hidden can hide),
+                       #    clipped text, text under 11px, the Appearance dialog on small screens
+                       #    (fits, actions visible, every control reachable by keyboard), sticker overlap
 npm run audit:contrast   # WCAG AA text-contrast check of every theme (home + case studies)
 npm run screenshots      # review package: every theme at 1440 / 390 / 320 px → qa-screenshots/index.html
 npm run render:icons     # re-render the PNG favicons after changing assets/brand/rtm-icon.svg
@@ -101,7 +106,15 @@ The images in `projects/vulnerability-dashboard/media/` and `projects/tic-tac-to
 
 The cards on the home page use decorative illustrations, not screenshots.
 
-Case-study text only states what the public repositories document. For group projects, add your own verified contribution where the `<!-- OWNER: … -->` comment marks the spot.
+Case-study text only states what the public repositories document.
+
+### Adding your own role and lessons learned
+
+Each case study contains a commented-out block marked `OWNER CONTENT` just above the buttons at the end.
+To publish it, delete the `<!-- OWNER CONTENT …` line and the closing `-->`, then replace each `[bracketed]`
+instruction with your own words. It is styled as first-person content ("In my own words").
+`npm test` fails if a visible owner section still contains a bracketed instruction or "…", so template
+text can never be published by accident. For group projects, add your own verified contribution where the `<!-- OWNER: … -->` comment marks the spot.
 
 ## File layout
 

@@ -92,6 +92,25 @@ for (const page of pages) {
   });
 }
 
+test('owner-written case-study sections never ship with template placeholders', () => {
+  for (const p of pages.filter((x) => x.rel.includes('projects'))) {
+    const visible = p.html.replace(/<!--[\s\S]*?-->/g, '');
+    for (const m of visible.matchAll(/<section class="case-section case-owner"[\s\S]*?<\/section>/g)) {
+      assert.doesNotMatch(m[0], /\[[^\]]*\]|…|lorem/i, `${p.rel}: owner section still contains template text`);
+    }
+  }
+});
+
+test('featured project cards show real screenshots; secondary cards keep illustrations', () => {
+  const home = pages.find((p) => p.rel === 'index.html').html;
+  const cards = home.split('<article class="project-card ').slice(1);
+  for (const c of cards.filter((x) => x.startsWith('is-featured'))) {
+    assert.match(c, /<img class="project-shot" src="projects\/[a-z-]+\/media\/[a-z-]+\.webp" width="\d+" height="\d+" alt="Screenshot of [^"]{20,}"/);
+    assert.match(c, /class="shot-label">Real screenshot/);
+  }
+  for (const c of cards.filter((x) => x.startsWith('is-secondary'))) assert.doesNotMatch(c, /project-shot/);
+});
+
 test('home page project cards open portfolio case studies, not GitHub', () => {
   const home = pages.find((p) => p.rel === 'index.html').html;
   const cardLinks = tags(home, 'a').filter((t) => /class="project-link"/.test(t)).map((t) => attr(t, 'href'));
