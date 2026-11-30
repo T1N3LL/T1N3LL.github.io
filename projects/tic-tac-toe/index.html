@@ -106,14 +106,14 @@ export type ServerMessage =
         <section class="case-section">
           <h2>Key decision: where to enforce turns</h2>
           <p>The team recorded its design decisions as architecture decision records (ADRs). One of them compares three ways to stop a player from moving out of turn:</p>
-          <div class="case-table-wrap" tabindex="0" role="region" aria-label="Turn-enforcement options compared (scrollable)">
+          <div class="case-table-wrap">
             <table class="case-table">
               <caption class="visually-hidden">Turn-enforcement options compared</caption>
               <thead><tr><th scope="col">Option</th><th scope="col">Benefit</th><th scope="col">Drawback</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Server only</th><td>One source of truth</td><td>Every click waits for a round-trip; wasted mobile traffic</td></tr>
-                <tr><th scope="row">Client only</th><td>Instant feedback</td><td>A modified browser could cheat and corrupt the shared game</td></tr>
-                <tr class="is-chosen"><th scope="row">Both (chosen)</th><td>Instant feedback <em>and</em> a server that can't be tricked</td><td>Turn state lives in two places</td></tr>
+                <tr><th scope="row">Server only</th><td data-label="Benefit">One source of truth</td><td data-label="Drawback">Every click waits for a round-trip; wasted mobile traffic</td></tr>
+                <tr><th scope="row">Client only</th><td data-label="Benefit">Instant feedback</td><td data-label="Drawback">A modified browser could cheat and corrupt the shared game</td></tr>
+                <tr class="is-chosen"><th scope="row">Both (chosen)</th><td data-label="Benefit">Instant feedback <em>and</em> a server that can't be tricked</td><td data-label="Drawback">Turn state lives in two places</td></tr>
               </tbody>
             </table>
           </div>
@@ -143,9 +143,23 @@ export type ServerMessage =
         <section class="case-section">
           <h2>Project context</h2>
           <p>Built by a team of three students for the Software Architecture and Design Patterns course. The repository on my GitHub contains the team's code, architecture decision records and technical design document.</p>
-          <!-- OWNER: add your own verified contribution (e.g. which components, ADRs or tests you wrote) and one lesson you took from the project. -->
         </section>
 
+
+        <!-- OWNER CONTENT — nothing below is shown until you uncomment it.
+             Write only what you can verify (your commits, tasks, documents, reviews). Remove the brackets.
+        <section class="case-section case-owner" aria-labelledby="my-role">
+          <p class="case-owner-tag">In my own words</p>
+          <h2 id="my-role">My role</h2>
+          <p>[Which components, ADRs, tests or documents you wrote, and how the three of you split the work]</p>
+        </section>
+        <section class="case-section case-owner" aria-labelledby="my-lessons">
+          <h2 id="my-lessons">What I learned</h2>
+          <ul>
+            <li>[A concrete lesson — e.g. a decision you would make differently next time, and why]</li>
+          </ul>
+        </section>
+        -->
         <div class="case-actions">
           <a class="btn" href="https://github.com/T1N3LL/Tic-tac-toe" target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
           <a class="btn btn-outline" href="../../#work"><span aria-hidden="true">←</span> Back to all projects</a>

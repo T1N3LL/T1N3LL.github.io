@@ -316,7 +316,10 @@ h1 .accent2 { color: var(--accent2); }
 }
 
 /* ─── SECTIONS ─── */
-main { display: flex; flex-direction: column; }
+/* Only the home page re-orders its sections. Flex items must be allowed to shrink (min-width: 0),
+   otherwise wide content pushes them past the viewport — hidden by body { overflow-x: hidden }. */
+main[data-reorder] { display: flex; flex-direction: column; }
+main[data-reorder] > * { min-width: 0; }
 #hero { order: 0; }
 #about { order: 1; }
 #skills { order: 2; }
