@@ -1,0 +1,40 @@
+/* Case-study pages (projects/*). Uses the variables each theme defines, so it works in all four designs. */
+.case-page { padding: 56px 0 96px; }
+.case-wrap { max-width: 820px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: .88rem; font-weight: 600; text-decoration: none; }
+.back-link:hover { color: var(--ink); }
+.case-kicker { margin: 28px 0 12px; color: var(--accent); font: 500 .74rem/1.4 var(--mono-font); letter-spacing: .12em; text-transform: uppercase; }
+.case-page h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.08; margin: 0 0 20px; max-width: none; }
+.case-lede { margin: 0 0 32px; color: var(--muted); font-size: 1.12rem; line-height: 1.75; max-width: 680px; }
+.case-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1px; margin: 0 0 44px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--line); }
+.case-facts div { padding: 16px 18px; background: var(--paper); }
+.case-facts dt { color: var(--muted); font: 500 .68rem/1.4 var(--mono-font); letter-spacing: .1em; text-transform: uppercase; }
+.case-facts dd { margin: 6px 0 0; color: var(--ink); font-size: .92rem; font-weight: 600; }
+.case-facts a { color: inherit; }
+.case-section { padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--line); }
+.case-section h2 { font-family: var(--heading-font); font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.25; letter-spacing: -.02em; margin: 0 0 12px; }
+.case-section p, .case-section li { color: var(--muted); font-size: .98rem; line-height: 1.8; }
+.case-section p { margin: 0 0 12px; }
+.case-section ul { margin: 0; padding-left: 1.2em; }
+.case-section li { margin-bottom: 8px; }
+.case-section li::marker { color: var(--accent); }
+.case-section code { font-family: var(--mono-font); font-size: .86em; padding: 1px 5px; border-radius: 4px; background: var(--soft); color: var(--ink); }
+.case-section strong { color: var(--ink); }
+.case-tech { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0 !important; margin: 0; }
+.case-tech li { margin: 0; padding: 5px 11px; border-radius: 6px; background: var(--soft); color: var(--ink); font-size: .8rem; font-weight: 700; }
+.case-tech li::marker { content: none; }
+.case-note { margin-top: 18px !important; font-size: .85rem !important; }
+.case-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.case-next { margin-top: 40px; color: var(--muted); font-size: .9rem; }
+.case-next a { color: var(--ink); font-weight: 700; }
+
+html[data-theme="classic"] .case-page { padding-inline: 6vw; }
+html[data-theme="classic"] .case-page h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+html[data-theme="classic"] .case-facts { border-radius: 12px; }
+html[data-theme="classic"] .case-facts div { background: var(--surface); }
+html[data-theme="classic"] .case-section li::marker { color: var(--accent3); }
+
+@media (max-width: 500px) {
+  .case-page { padding: 32px 0 64px; }
+  .case-actions .btn { flex: 1 1 100%; }
+}
