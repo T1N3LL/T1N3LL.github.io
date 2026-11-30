@@ -1,0 +1,13 @@
+{
+  "name": "t1n3ll-portfolio",
+  "private": true,
+  "description": "Rinell Masango's static portfolio (GitHub Pages). No dependencies; npm is only used to run scripts.",
+  "scripts": {
+    "start": "node scripts/serve.mjs 8000",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:browser": "node tests/browser-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
