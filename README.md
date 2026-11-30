@@ -42,7 +42,12 @@ npm run test:browser   # real headless Chrome/Edge:
                        #    element boxes (not just page scroll width, which overflow-x:hidden can hide),
                        #    clipped text, text under 11px, the Appearance dialog on small screens
                        #    (fits, actions visible, every control reachable by keyboard), sticker overlap
-npm run audit:contrast   # WCAG AA text-contrast check of every theme (home + case studies)
+                       #  • integrations: no third-party requests by default, CV present/missing in every
+                       #    theme on desktop + mobile, XING set/empty/invalid, analytics consent flow,
+                       #    opt-out signals, legal-page navigation
+npm run audit:contrast   # WCAG AA text-contrast check of every theme (home, case studies, legal pages)
+npm run check:release    # what still blocks publishing (legal details, decisions only you can make, secrets)
+npm run stats            # your private visitor report for the last 7 days (needs a GoatCounter API key — see below)
 npm run screenshots      # review package: every theme at 1440 / 390 / 320 px → qa-screenshots/index.html
 npm run render:icons     # re-render the PNG favicons after changing assets/brand/rtm-icon.svg
 ```
@@ -75,8 +80,51 @@ Visitors who already picked a design themselves keep their own choice until they
 | What | Where | Notes |
 |------|-------|-------|
 | XING profile | `xingUrl` in `assets/js/site-config.js` | Paste the full `https://www.xing.com/profile/…` URL. While it is empty, **no XING link is shown anywhere**. |
-| CV download | put the PDF at `assets/cv/Rinell-Masango-CV.pdf` | The "Download CV" buttons (hero, contact) appear automatically once the file is deployed. Until then they stay hidden. **The file is public** once pushed; see `assets/cv/README.md`. |
+| CV download | put the PDF at `assets/cv/Rinell-Masango-CV.pdf` | "Download CV" appears automatically in every design once the file is deployed: hero and contact section, every page footer, and the mobile menu. The site checks the file really exists and is a PDF; until then nothing is shown. **The file is public** once pushed; see `assets/cv/README.md`. |
+| Legal pages | `impressum/index.html`, `datenschutz/index.html`, then `legalPagesComplete` in `site-config.js` | Drafts. Fill in every yellow-marked detail, then set `legalPagesComplete: true`. See "Legal pages" below. |
+| Visitor statistics | `analytics` in `site-config.js` | Off. See "Visitor statistics" below. |
 | LinkedIn / GitHub / email | in the HTML of each page | `npm test` checks that they all match the confirmed URLs. |
+
+## Visitor statistics (GoatCounter)
+
+The site is prepared for [GoatCounter](https://www.goatcounter.com), a privacy-friendly, cookie-free counter. **It is switched off** and nothing is sent anywhere until you complete the steps below.
+
+**What it records when active:** one visit per page with the clean path (`/`, `/projects/tic-tac-toe/` — never `?theme=`), plus these click events: `cv-download`, `outbound-linkedin`, `outbound-github`, `outbound-xing`, `source-<repository>` (project source links) and `contact-email`. Visitor numbers are never shown on the website.
+
+**Safeguards built in:** it only runs when `enabled` is true, a valid site code is set and `legalPagesComplete` is true. Visitors are asked first (equal "Allow" / "No thanks" buttons, choice changeable on the privacy page). Browsers sending Do Not Track or Global Privacy Control are never counted. Local previews (`localhost`) are never counted.
+
+### Setting it up
+
+1. Finish the legal pages first (see below).
+2. Create an account at <https://www.goatcounter.com/signup>. You choose a **site code** there, e.g. `rinell` → your dashboard is `https://rinell.goatcounter.com`. GoatCounter asks for an email address. Their terms say the hosted service is free for reasonable personal use.
+3. In the GoatCounter settings, check how your dashboard can be viewed and keep it private. Leave **"Allow adding visitor counts on your website"** off (it is off by default).
+4. In `assets/js/site-config.js`, set:
+   ```js
+   analytics: { enabled: true, goatcounterCode: 'rinell', requireConsent: true }
+   ```
+   The site code is public by design (it appears in the page). It is **not** a password.
+5. Run `npm test` and `npm run check:release`, then deploy.
+6. Read your numbers in the GoatCounter dashboard (choose the last 7 days as the period), or locally with `npm run stats`.
+
+Keep `requireConsent: true` unless you have confirmed that a consent prompt is not legally required for your setup. GoatCounter's own documentation says it "probably" does not need one, but explicitly says this is not legal advice.
+
+### Private 7-day report on your computer (`npm run stats`)
+
+1. In GoatCounter, open your username in the top menu → **API** and create a key that may read statistics.
+2. Create a file `.env.local` in the repository folder containing one line:
+   ```
+   GOATCOUNTER_API_KEY=<your key>
+   ```
+   `.env.local` is git-ignored, and `npm test` / `npm run check:release` fail if a key ever appears in a tracked file.
+3. Run `npm run stats` (or `npm run stats -- --days 30`). It prints visitors per page and the click events for the period. The key is never printed and never sent anywhere except GoatCounter's API.
+
+## Legal pages (Impressum, Datenschutzerklärung)
+
+`/impressum/` and `/datenschutz/` are linked from every page footer. They are **drafts**: every detail I could not know or verify is marked in yellow (`ANGABE ERFORDERLICH` = you must supply it, `BITTE PRÜFEN` = you must confirm it). Both pages are `noindex`, so search engines do not list them.
+
+They describe only what this site actually does: GitHub Pages hosting, self-hosted fonts, the design choice in local storage, optional GoatCounter with consent, email contact and plain profile links. They are not legal advice. Have them checked before publishing.
+
+When every marker is resolved, set `legalPagesComplete: true` in `site-config.js`. `npm test` fails if that flag is true while markers remain.
 
 ## Brand / logo
 
@@ -116,11 +164,16 @@ instruction with your own words. It is styled as first-person content ("In my ow
 `npm test` fails if a visible owner section still contains a bracketed instruction or "…", so template
 text can never be published by accident. For group projects, add your own verified contribution where the `<!-- OWNER: … -->` comment marks the spot.
 
+## Fonts
+
+All fonts are served from `assets/fonts/` (`assets/css/fonts.css`), so visitors' browsers never contact Google. A Munich court (LG München I, 3 O 17493/20) ruled that loading Google Fonts from Google's servers without consent unlawfully disclosed visitors' IP addresses. To refresh the files run `npm run fetch:fonts` (Latin and Latin-extended subsets, SIL Open Font License).
+
 ## File layout
 
 ```
 index.html                 home page (one document, four designs)
-projects/*/index.html      case studies
+projects/*/index.html      case studies (projects/*/media: real screenshots)
+impressum/, datenschutz/   legal pages (German, drafts until legalPagesComplete)
 404.html                   GitHub Pages "not found" page (root-absolute paths)
 assets/css/base.css        shared: content switching, logo, Appearance dialog, mobile menu
 assets/css/editorial.css   Thoughtful, Modern, Creative
@@ -129,7 +182,10 @@ assets/css/case-study.css  case-study pages, all themes
 assets/js/site-config.js   owner settings
 assets/js/theme.js         theme selection (runs before first paint)
 assets/js/site.js          dialog, menu, CV/XING, mail composer, reveal effects
+assets/js/analytics.js     GoatCounter loader + consent (off unless fully configured)
+assets/css/fonts.css       self-hosted fonts (generated) · assets/fonts/*.woff2
 scripts/serve.mjs          local preview server
+scripts/release-check.mjs  npm run check:release · scripts/analytics-report.mjs  npm run stats
 tests/                     npm test + npm run test:browser
 .nojekyll                  tells GitHub Pages to serve files as-is (no Jekyll processing)
 ```
@@ -150,5 +206,5 @@ gh pr create --base main --title "Four-theme portfolio" --body-file <description
 
 - Visitors with JavaScript disabled see the design named in the `<html data-theme>` attribute, and the Appearance button is hidden.
 - The Classic contact form opens the visitor's own email app (`mailto:`). Nothing is sent by the website itself.
-- Fonts load from Google Fonts. All seven families are requested on every page, but browsers only download the files the active design uses.
-- No analytics are installed. If a privacy-friendly tool such as GoatCounter is added later, update the site's privacy information first.
+- All seven font families are declared on every page, but browsers only download the files the active design uses (served from this site).
+- Visitor statistics are prepared but off; see "Visitor statistics". Ad blockers may block GoatCounter, so numbers are a lower bound.

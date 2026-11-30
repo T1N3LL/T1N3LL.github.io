@@ -61,7 +61,9 @@ for (const page of pages) {
       const t = m[0];
       if (/data-link="xing"|data-cv/.test(t)) assert.match(t, /\shidden[\s>]/, `${page.rel}: config-driven link must start hidden: ${t}`);
     }
-    assert.doesNotMatch(page.html, /placeholder project|YOUR_GITHUB|lorem ipsum|owner'?s note|TODO/i, `${page.rel}: placeholder text found`);
+    // Marked legal details (class/attribute "legal-todo") are intentional drafts governed by `npm run check:release`.
+    const content = page.html.replace(/\b(data-)?legal-todo\b/g, '');
+    assert.doesNotMatch(content, /placeholder project|YOUR_GITHUB|lorem ipsum|owner'?s note|TODO/i, `${page.rel}: placeholder text found`);
     assert.doesNotMatch(page.html, /xing\.com\//i, `${page.rel}: XING URL must come from site-config.js, never hard-coded`);
   });
 

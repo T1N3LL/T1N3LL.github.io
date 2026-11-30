@@ -5,7 +5,7 @@
 import { launch } from '../tests/lib/browser.mjs';
 
 const THEMES = ['thoughtful', 'modern', 'creative', 'classic'];
-const PAGES = ['/', '/projects/tic-tac-toe/', '/projects/vulnerability-dashboard/'];
+const PAGES = ['/', '/projects/tic-tac-toe/', '/projects/vulnerability-dashboard/', '/impressum/', '/datenschutz/'];
 
 const AUDIT = `(() => {
   const parse = c => { const m = c.match(/rgba?\\(([^)]+)\\)/); if (!m) return null; const p = m[1].split(/[ ,\\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] === undefined ? 1 : p[3] }; };

@@ -1,7 +1,7 @@
 // Screenshot package for visual review: every theme at 1440 / 390 / 320 px.
 //   npm run screenshots                 → writes qa-screenshots/ (git-ignored) with an index.html contact sheet
 //   npm run screenshots -- out/dir      → custom output folder
-import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { launch, sleep } from '../tests/lib/browser.mjs';
 
@@ -12,7 +12,15 @@ const WIDTHS = [
   { w: 390, h: 844, mobile: true, label: 'Mobile 390px' },
   { w: 320, h: 640, mobile: true, label: 'Small mobile 320px' }
 ];
-const CASES = ['vulnerability-dashboard', 'tic-tac-toe'];
+const PAGES = [
+  ['/projects/vulnerability-dashboard/', 'case-vulnerability-dashboard', 'Case study — vulnerability-dashboard'],
+  ['/projects/tic-tac-toe/', 'case-tic-tac-toe', 'Case study — tic-tac-toe'],
+  ['/impressum/', 'legal-impressum', 'Impressum (draft)'],
+  ['/datenschutz/', 'legal-datenschutz', 'Datenschutzerklärung (draft)']
+];
+// For one preview capture only: pretend statistics are fully configured so the consent prompt is visible.
+const PREVIEW_CONFIG = readFileSync('assets/js/site-config.js', 'utf8') +
+  "\n;window.SITE_CONFIG.legalPagesComplete = true; window.SITE_CONFIG.analytics = { enabled: true, goatcounterCode: 'preview', requireConsent: true };";
 
 rmSync(OUT, { recursive: true, force: true });
 const b = await launch();
@@ -45,10 +53,21 @@ try {
         save(t, `${w}-mobile-menu`, await b.screenshot({ width: w, height: h }), { w, label, view: 'Mobile menu open' });
       }
 
-      for (const slug of CASES) {
-        await b.go(`/projects/${slug}/?theme=${t}`); await b.settle(); await sleep(250);
-        save(t, `${w}-case-${slug}`, await b.screenshot({ fullPage: true, width: w }), { w, label, view: `Case study — ${slug}` });
+      for (const [path, name, view] of PAGES) {
+        await b.go(`${path}?theme=${t}`); await b.settle(); await sleep(250);
+        save(t, `${w}-${name}`, await b.screenshot({ fullPage: true, width: w }), { w, label, view });
       }
+
+      // Consent prompt preview (statistics are NOT active on the real site; the config is simulated for this capture).
+      await b.send('Fetch.enable', { patterns: [{ urlPattern: '*/assets/js/site-config.js' }] });
+      const onPause = (m) => { if (m.method === 'Fetch.requestPaused') b.send('Fetch.fulfillRequest', { requestId: m.params.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'text/javascript' }], body: Buffer.from(PREVIEW_CONFIG).toString('base64') }); };
+      b.on(onPause);
+      await b.clearStorage().catch(() => {});
+      await b.go(`/?theme=${t}`); await b.settle(); await sleep(250);
+      save(t, `${w}-consent-prompt-preview`, await b.screenshot({ width: w, height: h }), { w, label, view: 'Consent prompt (preview — statistics not active)' });
+      b.listeners.splice(b.listeners.indexOf(onPause), 1);
+      await b.send('Fetch.disable');
+      await b.clearStorage().catch(() => {});
     }
   }
 } finally {

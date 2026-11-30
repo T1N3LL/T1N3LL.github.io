@@ -1,2 +1,7 @@
 node_modules/
 qa-screenshots/
+
+# Local secrets (GoatCounter API key etc.) — never commit
+.env
+.env.*
+*.local

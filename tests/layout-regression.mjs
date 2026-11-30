@@ -10,7 +10,7 @@
 import { launch, sleep } from './lib/browser.mjs';
 
 const THEMES = ['thoughtful', 'modern', 'creative', 'classic'];
-const PAGES = ['/', '/projects/vulnerability-dashboard/', '/projects/tic-tac-toe/', '/projects/library-system/', '/projects/portfolio/', '/this-page-does-not-exist/'];
+const PAGES = ['/', '/projects/vulnerability-dashboard/', '/projects/tic-tac-toe/', '/projects/library-system/', '/projects/portfolio/', '/impressum/', '/datenschutz/', '/this-page-does-not-exist/'];
 const SIZES = [[320, 640], [390, 844], [1440, 900]];
 const MIN_FONT_PX = 11;
 
