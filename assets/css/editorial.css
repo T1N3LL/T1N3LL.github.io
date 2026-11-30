@@ -310,7 +310,7 @@ html[data-theme="creative"] .hero-actions, html[data-theme="creative"] .hero-soc
 .sticker.s2 { top: 36%; right: 6%; background: #E3F0E1; transform: rotate(7deg); }
 .sticker.s3 { bottom: 22%; left: 9%; background: #F0BED0; transform: rotate(5deg); border-radius: 8px; }
 .sticker.s4 { bottom: 15%; right: 11%; background: #E6E0F5; transform: rotate(-6deg); }
-.sticker.s5 { top: 13%; right: 22%; width: 58px; height: 58px; display: grid; place-items: center; padding: 0; background: #DB694D; color: #FFF4E4; font-size: 1.6rem; }
+.sticker.s5 { top: 12%; right: 20%; background: #8E3520; color: #FFF4E4; transform: rotate(8deg); font-size: .85rem; }
 
 html[data-theme="creative"] .detail-strip { position: relative; z-index: 2; width: 104%; margin-left: -2%; background: #713C65; border: 0; transform: rotate(-1.6deg); }
 html[data-theme="creative"] .detail-strip span { color: #FFF4E4; font-family: var(--heading-font); font-size: 1.05rem; font-style: italic; font-weight: 500; }
@@ -426,6 +426,8 @@ html[data-theme="creative"] #contact .btn:not(.btn-outline) { color: #713C65; }
   .hero-stickers .s1, .hero-stickers .s3 { left: 2%; }
   .hero-stickers .s2, .hero-stickers .s4 { right: 2%; }
 }
+/* The stickers carry real details now (longer labels), so they step aside before they could touch the headline. */
+@media (max-width: 1000px) { .hero-stickers { display: none; } }
 @media (max-width: 950px) {
   html[data-theme="modern"] .hero-shell { grid-template-columns: 1fr; gap: 48px; }
   html[data-theme="modern"] .hero-spec { max-width: 560px; }
@@ -454,7 +456,15 @@ html[data-theme="creative"] #contact .btn:not(.btn-outline) { color: #713C65; }
   html[data-theme="creative"] .project-card.is-secondary, html[data-theme="creative"] .project-card.is-secondary:last-child { transform: none; box-shadow: 8px 8px 0 #F0BED0; }
 }
 @media (max-width: 500px) {
-  .hero-spec dl > div { grid-template-columns: 1fr; gap: 2px; padding: 10px 16px; }
+  /* Compact profile sheet on phones: rows that repeat the intro (name, location) are dropped. */
+  .hero-spec dl { padding: 4px 0; }
+  .hero-spec dl > div { grid-template-columns: 78px minmax(0, 1fr); gap: 10px; padding: 7px 14px; }
+  .hero-spec dl > .spec-optional { display: none; }
+  .hero-spec dt { font-size: .72rem; }
+  .hero-spec dd { font-size: .8rem; }
+  .spec-bar { padding: 8px 12px; }
+  html[data-theme="modern"] .hero-shell { gap: 28px; }
+  html[data-theme="modern"] .hero-spec { box-shadow: 10px 10px 0 rgba(4,17,35,.35); }
   html[data-theme="modern"] .project-card, html[data-theme="modern"] .project-card.is-secondary { grid-template-columns: 1fr; }
   html[data-theme="modern"] .project-card .project-art, html[data-theme="modern"] .project-card .project-body { grid-column: 1; }
   html[data-theme="modern"] .project-card.is-secondary .project-art { display: none; }
@@ -467,3 +477,19 @@ html[data-theme="creative"] #contact .btn:not(.btn-outline) { color: #713C65; }
   html[data-theme="creative"] .detail-strip { width: 100%; margin-left: 0; transform: rotate(-1deg); }
 }
 html[data-theme="creative"] .learning-number { color: #8E3520; }
+
+/* ── Featured projects: real screenshots instead of illustrations ── */
+.project-art--shot { align-items: flex-end; justify-content: center; padding: 26px 26px 0; }
+.project-shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; border-radius: 8px 8px 0 0; border: 1px solid rgba(0,0,0,.1); border-bottom: 0; box-shadow: 0 14px 34px rgba(30,40,50,.16); }
+.project-art--dark .project-shot { object-position: center 75%; border-color: rgba(0,0,0,.4); }
+.shot-label { position: absolute; top: 10px; right: 12px; z-index: 2; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.92); color: #22313F; font: 500 .7rem/1.5 var(--mono-font); letter-spacing: .02em; }
+html[data-theme="modern"] .project-art--shot { padding: 16px 16px 0; }
+html[data-theme="modern"] .project-shot { border-radius: 2px 2px 0 0; box-shadow: none; }
+html[data-theme="modern"] .shot-label { border-radius: 0; top: 8px; right: 8px; }
+html[data-theme="creative"] .project-card.is-featured .project-art--shot { padding: 30px 30px 0; }
+html[data-theme="creative"] .project-shot { border-radius: 14px 14px 0 0; border: 2px solid #4B314F; border-bottom: 0; transform: rotate(-1.2deg); transform-origin: bottom center; }
+html[data-theme="creative"] .project-card.is-featured + .project-card.is-featured .project-shot { transform: rotate(1.2deg); }
+html[data-theme="creative"] .shot-label { background: #FFE5B9; color: #4B314F; }
+@media (max-width: 500px) {
+  .project-art--shot { padding: 18px 18px 0; }
+}
