@@ -66,6 +66,7 @@ html:not(.js) .needs-js { display: none !important; }
   background: var(--paper); color: var(--ink);
   font-family: var(--body-font); line-height: 1.6;
   box-shadow: 0 32px 120px rgba(10, 16, 24, .35);
+  scroll-padding-bottom: 150px; /* keep keyboard focus clear of the pinned footer */
 }
 .studio-dialog::backdrop { background: rgba(10, 16, 24, .6); backdrop-filter: blur(4px); }
 .studio-dialog .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); padding: 24px 28px 18px; }
@@ -104,18 +105,33 @@ html:not(.js) .needs-js { display: none !important; }
 .theme-caption strong, .theme-caption small { display: block; }
 .theme-caption strong { font-size: .86rem; }
 .theme-caption small { margin-top: 2px; color: var(--muted); font-size: .72rem; }
-.studio-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 28px 16px; }
-.studio-status { min-height: 1.4em; margin: 0; padding: 0 28px 14px; color: var(--ink); font-size: .82rem; font-weight: 600; }
+/* Actions stay pinned to the bottom of the dialog while the options scroll, so "Use published default" is always reachable. */
+.studio-footer { position: sticky; bottom: 0; z-index: 2; padding-top: 16px; border-top: 1px solid var(--line); background: var(--paper); }
+.studio-actions { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 28px 12px; }
+.studio-status { margin: 0; padding: 0 28px 14px; color: var(--ink); font-size: .82rem; font-weight: 600; }
+.studio-status:empty { display: none; }
 .studio-status a { color: inherit; word-break: break-all; }
-.studio-help { margin: 0; padding: 16px 28px 20px; border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: .78rem; line-height: 1.7; }
+.studio-help { margin: 0; padding: 0 28px 18px; color: var(--muted); font-size: .8rem; line-height: 1.65; }
 
 @media (max-width: 640px) {
+  .studio-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); border-radius: 14px; }
+  .studio-dialog .modal-title { font-size: 1.3rem; }
+  .studio-dialog .icon-button { width: 44px; height: 44px; }
+  .studio-intro { padding-top: 12px; font-size: .84rem; }
+  .studio-help { font-size: .78rem; padding-bottom: 12px; }
+  .theme-caption { padding: 8px 10px 9px; }
+  .theme-caption strong { font-size: .82rem; }
+  .theme-caption small { font-size: .72rem; }
+  .studio-footer { padding-top: 12px; }
+  .studio-actions { gap: 8px; }
+  .studio-actions .btn { min-height: 44px; padding-block: 10px; }
   .studio-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 14px 16px; }
   .studio-dialog .modal-header { padding: 18px 16px 14px; }
   .studio-intro, .studio-actions, .studio-status, .studio-help { padding-inline: 16px; }
   .studio-actions > * { flex: 1 1 100%; }
-  .theme-mini { height: 70px; padding: 10px; }
-  .theme-mini b { margin-bottom: 12px; }
+  .theme-mini { height: 52px; padding: 9px 10px; }
+  .theme-mini b { margin-bottom: 8px; height: 6px; }
+  .theme-mini i { height: 8px; margin-bottom: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

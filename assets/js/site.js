@@ -152,11 +152,12 @@
         '<span class="theme-caption"><strong>' + LABELS[o.key] + '</strong><small>' + o.note + '</small></span></label>';
     }).join('') +
     '</fieldset>' +
+    '<p class="studio-help">Your choice is saved only in this browser and does not change the site for anyone else. ' +
+    'A copied link opens the portfolio in the selected design.</p>' +
+    '<div class="studio-footer">' +
     '<div class="studio-actions"><button class="btn" type="button" data-copy>Copy link to this design</button>' +
     '<button class="btn btn-outline" type="button" data-reset>Use published default</button></div>' +
-    '<p class="studio-status" role="status" aria-live="polite"></p>' +
-    '<p class="studio-help">Your choice is saved only in this browser and does not change the site for anyone else. ' +
-    'A copied link opens the portfolio in the selected design.</p>';
+    '<p class="studio-status" role="status" aria-live="polite"></p></div>';
   document.body.appendChild(dialog);
 
   var radios = dialog.querySelectorAll('input[name="portfolio-theme"]');
