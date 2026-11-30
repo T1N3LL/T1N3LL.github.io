@@ -38,3 +38,36 @@ html[data-theme="classic"] .case-section li::marker { color: var(--accent3); }
   .case-page { padding: 32px 0 64px; }
   .case-actions .btn { flex: 1 1 100%; }
 }
+
+/* Figures: real screenshots, with space reserved by width/height to avoid layout shift */
+.case-figure { margin: 36px 0; }
+.case-figure a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 14px 40px rgba(0,0,0,.08); }
+.case-figure img { display: block; width: 100%; height: auto; }
+.case-figure a:hover { border-color: var(--primary); }
+.case-figure figcaption { margin-top: 10px; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+.case-figure--pair { display: grid; grid-template-columns: 1fr minmax(0, 200px); gap: 16px; align-items: start; }
+.case-figure--pair figcaption { grid-column: 1 / -1; margin-top: 0; }
+
+/* Process steps */
+.case-flow { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 0 !important; margin: 0; }
+.case-flow li { counter-increment: step; margin: 0; padding: 16px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-size: .86rem !important; line-height: 1.55 !important; }
+.case-flow li::before { content: counter(step, decimal-leading-zero); display: block; color: var(--accent); font: 500 .72rem var(--mono-font); margin-bottom: 6px; }
+.case-flow strong { display: block; margin-bottom: 4px; font-size: .95rem; }
+.case-flow span { color: var(--muted); }
+
+/* Code excerpt and comparison table */
+.case-code { margin: 16px 0 0; padding: 18px 20px; overflow-x: auto; border-radius: 10px; background: #0F1B2B; color: #DCE6F2; font: .8rem/1.65 var(--mono-font); }
+.case-code code { background: none; padding: 0; color: inherit; font: inherit; }
+.case-table-wrap { overflow-x: auto; margin: 8px 0 16px; }
+.case-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .9rem; }
+.case-table th, .case-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.case-table thead th { color: var(--ink); font: 500 .72rem var(--mono-font); letter-spacing: .08em; text-transform: uppercase; }
+.case-table tbody th { color: var(--ink); white-space: nowrap; }
+.case-table .is-chosen { background: var(--soft); }
+.case-table .is-chosen th, .case-table .is-chosen td { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .case-flow { grid-template-columns: 1fr; }
+  .case-figure--pair { grid-template-columns: 1fr; }
+  .case-figure--pair a + a { max-width: 240px; }
+}
