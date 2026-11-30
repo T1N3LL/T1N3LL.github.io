@@ -29,5 +29,29 @@ window.SITE_CONFIG = {
    * Set to '' to switch the feature off completely.
    */
   cvPath: 'assets/cv/Rinell-Masango-CV.pdf',
-  cvFileName: 'Rinell-Masango-CV.pdf'
+  cvFileName: 'Rinell-Masango-CV.pdf',
+
+  /*
+   * LEGAL PAGES
+   * Set to true only once /impressum/ and /datenschutz/ contain your real, final details
+   * (no "ANGABE ERFORDERLICH" markers left). Analytics cannot run while this is false.
+   */
+  legalPagesComplete: false,
+
+  /*
+   * VISITOR STATISTICS (GoatCounter — privacy-friendly, no cookies)
+   * Statistics are collected ONLY when all of these are true:
+   *   - enabled is true
+   *   - goatcounterCode is set (the public site code: for https://CODE.goatcounter.com use 'CODE')
+   *   - legalPagesComplete (above) is true
+   *   - the visitor agreed, while requireConsent is true
+   *   - the visitor's browser does not send "Do Not Track" / "Global Privacy Control"
+   * The site code is a public identifier, not a secret. NEVER put a GoatCounter API key in this
+   * file or anywhere in the repository — see README "Visitor statistics".
+   */
+  analytics: {
+    enabled: false,
+    goatcounterCode: '',
+    requireConsent: true
+  }
 };

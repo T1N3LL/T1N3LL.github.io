@@ -137,3 +137,38 @@ html:not(.js) .needs-js { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* ── Professional profiles inside the mobile menu (hidden on desktop, where the hero/footer carry them) ── */
+.site-header .nav-profiles { display: none; }
+@media (max-width: 760px) {
+  .site-header.menu-open .nav-profiles { display: block; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .nav-profiles-label { display: block; margin-bottom: 6px; color: var(--muted); font: 500 .72rem/1.4 var(--mono-font, monospace); letter-spacing: .1em; text-transform: uppercase; }
+  .site-header .nav-profiles ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .site-header.menu-open .nav-profiles a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px !important; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem !important; text-transform: none; letter-spacing: 0; }
+}
+
+/* ── Consent prompt for visitor statistics (only appears when analytics are fully configured) ── */
+.consent-banner {
+  position: fixed; z-index: 90; left: 16px; bottom: 16px; width: min(460px, calc(100% - 32px));
+  padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--paper); color: var(--ink); box-shadow: 0 18px 60px rgba(10, 16, 24, .22);
+  font: .9rem/1.6 var(--body-font, system-ui, sans-serif);
+}
+.consent-banner p { margin: 0 0 12px; }
+.consent-banner a { color: inherit; }
+.consent-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.consent-actions .btn { flex: 1 1 140px; min-height: 44px; }
+@media (max-width: 500px) { .consent-banner { left: 8px; bottom: 8px; width: calc(100% - 16px); } }
+
+/* ── Legal pages ── */
+.legal-page .case-section h2 { font-size: clamp(1.25rem, 2.6vw, 1.5rem); }
+.legal-page address { font-style: normal; color: var(--ink); line-height: 1.8; }
+.legal-page dl { margin: 0; display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr); gap: 8px 20px; }
+.legal-page dt { color: var(--muted); font-weight: 600; }
+.legal-page dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+@media (max-width: 500px) { .legal-page dl { grid-template-columns: 1fr; gap: 2px; } .legal-page dd { margin-bottom: 10px; } }
+/* Every detail the owner still has to supply or confirm. The release check fails while any remain. */
+.legal-todo { padding: 1px 6px; border-radius: 4px; background: #FFE58A; color: #3B2F00; font-weight: 600; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.legal-draft-note { margin: 0 0 28px; padding: 14px 18px; border-radius: 10px; border: 2px dashed #C9A400; background: #FFF8D6; color: #3B2F00; font-size: .92rem; line-height: 1.6; }
+[data-analytics-settings] { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+[data-analytics-settings] p { margin: 0 0 10px !important; color: var(--ink) !important; }
