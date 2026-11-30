@@ -1,0 +1,67 @@
+// Screenshot package for visual review: every theme at 1440 / 390 / 320 px.
+//   npm run screenshots                 → writes qa-screenshots/ (git-ignored) with an index.html contact sheet
+//   npm run screenshots -- out/dir      → custom output folder
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { launch, sleep } from '../tests/lib/browser.mjs';
+
+const OUT = resolve(process.argv[2] || 'qa-screenshots');
+const THEMES = ['thoughtful', 'modern', 'creative', 'classic'];
+const WIDTHS = [
+  { w: 1440, h: 900, mobile: false, label: 'Desktop 1440px' },
+  { w: 390, h: 844, mobile: true, label: 'Mobile 390px' },
+  { w: 320, h: 640, mobile: true, label: 'Small mobile 320px' }
+];
+const CASES = ['vulnerability-dashboard', 'tic-tac-toe'];
+
+rmSync(OUT, { recursive: true, force: true });
+const b = await launch();
+const shots = [];
+const save = (theme, name, buf, meta) => {
+  mkdirSync(join(OUT, theme), { recursive: true });
+  const file = `${theme}/${name}.png`;
+  writeFileSync(join(OUT, file), buf);
+  shots.push({ theme, file, ...meta });
+  process.stdout.write('.');
+};
+
+try {
+  for (const t of THEMES) {
+    for (const { w, h, mobile, label } of WIDTHS) {
+      await b.viewport(w, h, mobile);
+      await b.clearStorage().catch(() => {});
+
+      await b.go(`/?theme=${t}`); await b.settle(); await sleep(250);
+      save(t, `${w}-home-first-screen`, await b.screenshot({ width: w, height: h }), { w, label, view: 'Home — first screen' });
+      save(t, `${w}-home-full`, await b.screenshot({ fullPage: true, width: w }), { w, label, view: 'Home — full page' });
+
+      await b.click('#open-studio'); await sleep(200);
+      save(t, `${w}-appearance-dialog`, await b.screenshot({ width: w, height: h }), { w, label, view: 'Appearance dialog' });
+      await b.evaluate("document.getElementById('studio-dialog').close(); true");
+
+      if (mobile) {
+        await b.evaluate('scrollTo(0,0); true');
+        await b.click('.menu-toggle'); await sleep(150);
+        save(t, `${w}-mobile-menu`, await b.screenshot({ width: w, height: h }), { w, label, view: 'Mobile menu open' });
+      }
+
+      for (const slug of CASES) {
+        await b.go(`/projects/${slug}/?theme=${t}`); await b.settle(); await sleep(250);
+        save(t, `${w}-case-${slug}`, await b.screenshot({ fullPage: true, width: w }), { w, label, view: `Case study — ${slug}` });
+      }
+    }
+  }
+} finally {
+  await b.close();
+}
+
+const rows = THEMES.map((t) => `<section><h2>${t[0].toUpperCase() + t.slice(1)}</h2>${WIDTHS.map(({ w, label }) =>
+  `<h3>${label}</h3><div class="row">${shots.filter((s) => s.theme === t && s.w === w).map((s) =>
+    `<figure><a href="${s.file}"><img src="${s.file}" alt="${t} · ${s.view} · ${w}px" loading="lazy" style="max-width:${Math.min(w, 360)}px"></a><figcaption>${s.view}</figcaption></figure>`).join('')}</div>`).join('')}</section>`).join('');
+writeFileSync(join(OUT, 'index.html'), `<!doctype html><meta charset="utf-8"><title>Portfolio screenshots</title>
+<style>body{font:14px system-ui,sans-serif;margin:24px;background:#eee;color:#222}h2{margin-top:48px;border-bottom:2px solid #333}
+.row{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;padding-bottom:12px}figure{margin:0;flex:none}
+img{display:block;width:100%;border:1px solid #bbb;background:#fff}figcaption{margin-top:4px;font-size:12px;color:#555}</style>
+<h1>Portfolio screenshots — ${new Date().toISOString().slice(0, 16).replace('T', ' ')}</h1>
+<p>Captured in headless ${process.env.BROWSER ? 'browser' : 'Chrome/Edge'} from the local feature branch. Click any image for full size. Entrance animations are frozen and scroll-reveal content is shown so full-page captures are complete.</p>${rows}`);
+console.log(`\n${shots.length} screenshots → ${join(OUT, 'index.html')}`);

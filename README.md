@@ -7,9 +7,9 @@ The same content can be viewed in **four designs**:
 
 | Key          | Design                                                                 |
 |--------------|------------------------------------------------------------------------|
-| `thoughtful` | Warm editorial: ivory, green and terracotta, Fraunces serif            |
-| `modern`     | Sharp engineering: navy grid hero, Space Grotesk, structured cards     |
-| `creative`   | Expressive sketchbook: plum and peach, playful rotations               |
+| `thoughtful` | Warm editorial: split hero with illustration, card grid, Fraunces serif |
+| `modern`     | Engineering spec sheet: navy grid hero with a profile panel, numbered project index, table grids, Space Grotesk |
+| `creative`   | Sketchbook: centred poster hero with stickers, tilted ribbon, project collage, sticky notes |
 | `classic`    | **The original dark 2026 portfolio** (first version of this site), preserved |
 
 ## Preview locally
@@ -37,7 +37,9 @@ Stop the server with `Ctrl+C`.
 npm test               # unit + static checks (theme logic, links, recruiter URLs, no placeholders)
 npm run test:browser   # real headless Chrome/Edge: all four themes, persistence, ?theme= links,
                        # dialog, copy link, reset, CV/XING behaviour, mobile menu, 320px layout, 404
-SCREENSHOTS=shots npm run test:browser   # also saves desktop + 320px screenshots of every theme
+npm run audit:contrast   # WCAG AA text-contrast check of every theme (home + case studies)
+npm run screenshots      # review package: every theme at 1440 / 390 / 320 px → qa-screenshots/index.html
+npm run render:icons     # re-render the PNG favicons after changing assets/brand/rtm-icon.svg
 ```
 
 `test:browser` looks for Edge or Chrome in the usual places. Set `BROWSER=/path/to/chrome` if it cannot find one.
@@ -74,7 +76,7 @@ Visitors who already picked a design themselves keep their own choice until they
 ## Brand / logo
 
 - `assets/brand/rtm-logo.svg`: RTM lettermark (navy `#12345B` letters, red `#C7373D` accent on the R's leg).
-- `assets/brand/rtm-icon.svg`: favicon. `assets/brand/rtm-icon-180.png` is the Apple touch icon.
+- `assets/brand/rtm-icon.svg`: favicon (same mark, reversed on navy). `rtm-icon-32.png` is the PNG fallback and `rtm-icon-180.png` the Apple touch icon; regenerate both with `npm run render:icons`.
 - The header uses an inline copy of the same mark so its colours can adapt. The dark Classic theme uses a lighter blue `#8CBDF5` and red `#FF5A5F` so the mark stays legible.
 - **To use a different logo file:** place it in `assets/brand/` and replace the `<svg class="rtm-logo">…</svg>` inside `<a class="brand">` on each page with `<img src="assets/brand/your-logo.svg" alt="" class="rtm-logo">` (`../../assets/…` on project pages). Keep the link's `aria-label`. Use a transparent SVG or PNG, not a screenshot with a background.
 
@@ -88,7 +90,16 @@ To add a project:
 2. Add a card in the `project-grid` in `index.html`, linking to `projects/<new-slug>/`.
 3. Run `npm test` to catch broken links.
 
-**Screenshots:** put real images in `projects/<slug>/` (e.g. `screenshot-1.webp`, ideally ≤ 200 KB, 1600 px wide) and add them to the case study with descriptive `alt` text. The illustrations on the home-page cards are decorative drawings, not product screenshots.
+**Screenshots:** put real images in `projects/<slug>/media/` (e.g. `screenshot-1.webp`, ideally ≤ 200 KB, 1600 px wide) and add them to the case study with descriptive `alt` text. The illustrations on the home-page cards are decorative drawings, not product screenshots.
+
+### Where the project screenshots come from
+
+The images in `projects/vulnerability-dashboard/media/` and `projects/tic-tac-toe/media/` are **real screenshots of the applications running locally**, taken in November 2026 from the public repositories:
+
+- **Vulnerability Dashboard:** run with SQLite, then filled by uploading the sample reports in the repository's own `tests/fixtures/samples.py` through the app's `/upload` endpoint. No real scan data is shown.
+- **Tic-Tac-Toe:** run with `npm run dev:server`. The browser played X and a second WebSocket client played O. (`npm start` after `npm run build` currently serves an error page because the compiled server looks for `dist/dist/client`.)
+
+The cards on the home page use decorative illustrations, not screenshots.
 
 Case-study text only states what the public repositories document. For group projects, add your own verified contribution where the `<!-- OWNER: … -->` comment marks the spot.
 

@@ -13,7 +13,7 @@ const GITHUB = 'https://github.com/T1N3LL';
 
 function htmlFiles(dir = ROOT) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    if (['.git', 'node_modules', 'tests', 'scripts'].includes(e.name)) return [];
+    if (['.git', 'node_modules', 'tests', 'scripts', 'qa-screenshots'].includes(e.name)) return [];
     const full = path.join(dir, e.name);
     if (e.isDirectory()) return htmlFiles(full);
     return e.name.endsWith('.html') ? [full] : [];

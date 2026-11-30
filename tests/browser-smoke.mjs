@@ -2,11 +2,9 @@
 //   npm run test:browser                  → run checks
 //   SCREENSHOTS=some/dir npm run test:browser   → also save desktop + 320px screenshots of every theme
 // Set BROWSER=/path/to/chrome if Chrome/Edge is not found automatically.
-import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { startServer } from '../scripts/serve.mjs';
+import { launch, sleep } from './lib/browser.mjs';
 
 const THEMES = ['thoughtful', 'modern', 'creative', 'classic'];
 const HEADLINES = {
@@ -16,66 +14,23 @@ const HEADLINES = {
   classic: 'Buildingsoftwarethat matters.'
 };
 const SHOTS = process.env.SCREENSHOTS || '';
-const CANDIDATES = [
-  process.env.BROWSER,
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'
-].filter(Boolean);
 
 const results = [];
 function check(name, ok, detail = '') {
   results.push({ name, ok: !!ok });
   console.log(`${ok ? '✔' : '✖'} ${name}${!ok && detail ? `\n    ${detail}` : ''}`);
 }
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
-  const browserPath = CANDIDATES.find((p) => existsSync(p));
-  if (!browserPath) { console.log('No Chrome/Edge found — set BROWSER=/path/to/browser. Skipping browser tests.'); process.exit(2); }
-
-  const server = await startServer(0);
-  const base = `http://127.0.0.1:${server.address().port}`;
-  const profile = mkdtempSync(join(tmpdir(), 'portfolio-smoke-'));
-  const port = 9300 + Math.floor(Math.random() * 500);
-  const proc = spawn(browserPath, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
-
-  let ws;
+  let b;
+  try { b = await launch(); } catch (e) { if (e.code === 'NO_BROWSER') { console.log(e.message + ' Skipping browser tests.'); process.exit(2); } throw e; }
+  const { base, send, evaluate, viewport, go, theme, click, clearStorage, listeners } = b;
   try {
-    let targets;
-    for (let i = 0; i < 50 && !targets; i++) { try { targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json(); } catch { await sleep(200); } }
-    const page = targets.find((t) => t.type === 'page');
-    ws = new WebSocket(page.webSocketDebuggerUrl);
-    await new Promise((ok, fail) => { ws.onopen = ok; ws.onerror = fail; });
-
-    let nextId = 1; const pending = new Map(); const listeners = [];
-    ws.onmessage = (e) => {
-      const msg = JSON.parse(e.data);
-      if (msg.id && pending.has(msg.id)) { const { ok, fail } = pending.get(msg.id); pending.delete(msg.id); msg.error ? fail(new Error(msg.error.message)) : ok(msg.result); }
-      else if (msg.method) listeners.forEach((fn) => fn(msg));
-    };
-    const send = (method, params = {}) => new Promise((ok, fail) => { const id = nextId++; pending.set(id, { ok, fail }); ws.send(JSON.stringify({ id, method, params })); });
-    const evaluate = async (expression) => {
-      const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
-      if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
-      return r.result.value;
-    };
     const errors = [];
     listeners.push((m) => {
       if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
       if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !/favicon|fonts\.g|Rinell-Masango-CV\.pdf/.test(m.params.entry.url || '')) errors.push(`${m.params.entry.text} ${m.params.entry.url || ''}`);
     });
-    await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
-    const viewport = (width, height, mobile = false) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
-    const go = async (path) => {
-      const loaded = new Promise((ok) => listeners.push(function l(m) { if (m.method === 'Page.loadEventFired') { listeners.splice(listeners.indexOf(l), 1); ok(); } }));
-      await send('Page.navigate', { url: base + path });
-      await loaded; await sleep(150);
-    };
-    const theme = () => evaluate('document.documentElement.dataset.theme');
-    const click = (sel) => evaluate(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) throw new Error('missing ${sel}'); el.click(); return true; })()`);
-    const clearStorage = () => evaluate('localStorage.clear(); sessionStorage.clear(); true');
 
     await viewport(1280, 900);
     await go('/');
@@ -233,13 +188,26 @@ async function main() {
     const notFound = await fetch(`${base}/no/such/page`);
     check('unknown URLs return the custom 404 page', notFound.status === 404 && /This page doesn't exist/.test(await notFound.text()));
 
+    // ── Phase 2A: distinct compositions, menu icon, real case-study media ──
+    for (const [t, sel] of [['thoughtful', '.hero-art'], ['modern', '.hero-spec'], ['creative', '.hero-stickers'], ['classic', '.hero-glow']]) {
+      await go('/?theme=' + t);
+      const vis = await evaluate(`['.hero-art', '.hero-spec', '.hero-stickers', '.hero-glow'].filter(s => { const e = document.querySelector(s); return e && getComputedStyle(e).display !== 'none'; })`);
+      check(`${t}: hero uses its own composition (${sel})`, vis.length === 1 && vis[0] === sel, JSON.stringify(vis));
+    }
+    await viewport(375, 740, true); await go('/');
+    const icon = async () => evaluate("[...document.querySelectorAll('.menu-toggle path')].map(p => getComputedStyle(p).display).join(',')");
+    const closed = await icon(); await click('.menu-toggle'); const opened = await icon();
+    check('mobile menu button switches between hamburger and close icon', closed === 'inline,none' && opened === 'none,inline', closed + ' / ' + opened);
+    await viewport(1280, 900);
+    for (const slug of ['vulnerability-dashboard', 'tic-tac-toe']) {
+      await go('/projects/' + slug + '/');
+      const imgs = await evaluate(`Promise.all([...document.querySelectorAll('main img')].map(i => { i.loading = 'eager'; return i.decode().then(() => ({ ok: i.naturalWidth > 0, alt: (i.getAttribute('alt') || '').length, w: i.getAttribute('width') }), () => ({ ok: false })); }))`);
+      check(`/projects/${slug}/: ${imgs.length} real screenshots load, with alt text and reserved size`, imgs.length >= 3 && imgs.every(i => i.ok && i.alt > 20 && i.w), JSON.stringify(imgs));
+    }
+
     check('no JavaScript errors on any page', errors.length === 0, errors.join('\n    '));
   } finally {
-    try { ws && ws.close(); } catch {}
-    proc.kill();
-    server.close();
-    await sleep(300);
-    try { rmSync(profile, { recursive: true, force: true }); } catch {}
+    await b.close();
   }
 
   const failed = results.filter((r) => !r.ok).length;
