@@ -139,7 +139,15 @@ async function main() {
     await evaluate("document.getElementById('studio-dialog').close(); true");
 
     // ── Recruiter links, XING and CV ──
-    await go('/');
+    // The CV request is answered here, so both cases are tested whether or not assets/cv/ currently holds a PDF.
+    let cvDeployed = false;
+    await send('Fetch.enable', { patterns: [{ urlPattern: '*Rinell-Masango-CV.pdf*' }] });
+    listeners.push((m) => {
+      if (m.method !== 'Fetch.requestPaused') return;
+      if (cvDeployed) send('Fetch.fulfillRequest', { requestId: m.params.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'application/pdf' }], body: Buffer.from('%PDF-1.4').toString('base64') });
+      else send('Fetch.fulfillRequest', { requestId: m.params.requestId, responseCode: 404, responseHeaders: [{ name: 'Content-Type', value: 'text/html' }], body: Buffer.from('Not found').toString('base64') });
+    });
+    await go('/'); await sleep(400);
     check('XING slots stay hidden while xingUrl is empty', await evaluate("[...document.querySelectorAll('[data-link=xing]')].every(e => e.hidden)"));
     check('CV buttons stay hidden when no PDF is deployed', await evaluate("[...document.querySelectorAll('[data-cv]')].every(e => e.hidden)"));
     check('LinkedIn and GitHub links point at the confirmed profiles', await evaluate(`(() => {
@@ -147,10 +155,7 @@ async function main() {
       return a.includes('https://www.linkedin.com/in/rinell-masango-b408a632a/') && a.includes('https://github.com/T1N3LL');
     })()`));
 
-    await send('Fetch.enable', { patterns: [{ urlPattern: '*Rinell-Masango-CV.pdf*' }] });
-    listeners.push((m) => {
-      if (m.method === 'Fetch.requestPaused') send('Fetch.fulfillRequest', { requestId: m.params.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'application/pdf' }], body: Buffer.from('%PDF-1.4').toString('base64') });
-    });
+    cvDeployed = true;
     await go('/'); await sleep(400);
     const cv = await evaluate("(() => { const a = document.querySelector('.hero-actions a[data-cv]'); return { hidden: a.hidden, href: a.getAttribute('href'), download: a.getAttribute('download') }; })()");
     check('CV buttons appear and download once the PDF exists', !cv.hidden && cv.href === 'assets/cv/Rinell-Masango-CV.pdf' && cv.download === 'Rinell-Masango-CV.pdf', JSON.stringify(cv));

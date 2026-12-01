@@ -28,7 +28,9 @@ const { send, evaluate, viewport, base } = b;
 let requests = [];
 b.on((m) => { if (m.method === 'Network.requestWillBeSent') requests.push(m.params.request.url); });
 await send('Network.enable');
-const state = { config: null, cvPresent: false, gcRequests: 0 };
+// CV requests are always answered here ('missing' → 404 page, 'present' → PDF fixture), so results do not depend on
+// whether assets/cv/ currently holds a real PDF.
+const state = { config: null, cvMode: 'missing', gcRequests: 0 };
 await send('Fetch.enable', { patterns: [{ urlPattern: '*' }] });
 b.on((m) => {
   if (m.method !== 'Fetch.requestPaused') return;
@@ -37,7 +39,7 @@ b.on((m) => {
   if (state.config && request.url.endsWith('/assets/js/site-config.js')) {
     return fulfill('text/javascript', CONFIG_SRC + `\n;(function (o) { var c = window.SITE_CONFIG; for (var k in o) { c[k] = (o[k] && typeof o[k] === 'object') ? Object.assign({}, c[k], o[k]) : o[k]; } })(${JSON.stringify(state.config)});`);
   }
-  if (state.cvPresent && request.url.split('?')[0].endsWith(CV)) return fulfill('application/pdf', '%PDF-1.4\n% test fixture\n');
+  if (request.url.split('?')[0].endsWith(CV)) return state.cvMode === 'present' ? fulfill('application/pdf', '%PDF-1.4\n% test fixture\n') : fulfill('text/html', '<!doctype html><title>404</title>', 404);
   if (request.url.startsWith('https://gc.zgo.at/count.js')) { state.gcRequests++; return fulfill('text/javascript', GC_STUB); }
   return send('Fetch.continueRequest', { requestId });
 });
@@ -74,7 +76,7 @@ try {
   }
 
   // ── 2. CV present: download works in every theme, desktop and mobile, home and case study ──
-  state.cvPresent = true;
+  state.cvMode = 'present';
   for (const t of THEMES) {
     for (const [w, h, mobile] of [[1440, 900, false], [390, 844, true]]) {
       await viewport(w, h, mobile);
@@ -91,7 +93,7 @@ try {
   await go('/?theme=classic');
   const head = await evaluate(`fetch(${JSON.stringify(CV)}, { method: 'HEAD' }).then(r => r.headers.get('content-type'))`);
   check('CV link serves a PDF (content-type application/pdf)', /pdf/.test(head || ''), head);
-  state.cvPresent = false;
+  state.cvMode = 'missing';
   await go('/');
   check('missing CV (server returns the 404 page): buttons stay hidden', await evaluate("[...document.querySelectorAll('[data-cv]')].every(e => e.hidden)"));
 
@@ -142,7 +144,7 @@ try {
   await evaluate("document.querySelector('.hero-social a[href*=linkedin]').click(); true");
   check('clicking LinkedIn is counted as the event "outbound-linkedin"', await evaluate("window.__gc.events.some(e => e.path === 'outbound-linkedin' && e.event === true)"));
 
-  state.cvPresent = true; state.gcRequests = 0;
+  state.cvMode = 'present'; state.gcRequests = 0;
   await go('/projects/tic-tac-toe/?theme=classic');
   await sleep(300);
   const p = await evaluate('window.__gc && window.__gc.path');
@@ -153,7 +155,7 @@ try {
   await evaluate("document.querySelector('.nav-profiles [data-cv] a').click(); true");
   const ev = await evaluate('window.__gc.events.map(e => e.path)');
   check('source-code and CV clicks are counted ("source-tic-tac-toe", "cv-download")', ev.includes('source-tic-tac-toe') && ev.includes('cv-download'), JSON.stringify(ev));
-  state.cvPresent = false;
+  state.cvMode = 'missing';
 
   await go('/datenschutz/');
   const settings = await evaluate("({ text: document.querySelector('[data-analytics-settings]').textContent, buttons: document.querySelectorAll('[data-analytics-settings] button').length })");
