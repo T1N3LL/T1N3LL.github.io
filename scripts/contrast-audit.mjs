@@ -52,6 +52,16 @@ try {
       console.log(`${res.length ? '✖' : '✔'} ${t.padEnd(10)} ${p}${res.length ? '' : '  all text passes WCAG AA'}`);
       res.slice(0, 12).forEach((r) => console.log(`    ${r.ratio}:1 (needs ${r.need}) "${r.text}" .${r.cls} ${r.color}`));
     }
+    // Language interface: the open dialog with the language pills, and the note on a legal page in another language.
+    for (const [p, label, open] of [['/?lang=fr', 'Appearance & language dialog (fr)', true], ['/impressum/?lang=es', 'Impressum with language note (es)', false]]) {
+      await b.viewport(1440, 900);
+      await b.go(`${p}&theme=${t}`); await b.settle();
+      if (open) { await b.click('#open-language'); await new Promise((r) => setTimeout(r, 200)); }
+      const res = await b.evaluate(AUDIT);
+      failures += res.length;
+      console.log(`${res.length ? '✖' : '✔'} ${t.padEnd(10)} ${label}${res.length ? '' : '  all text passes WCAG AA'}`);
+      res.slice(0, 12).forEach((r) => console.log(`    ${r.ratio}:1 (needs ${r.need}) "${r.text}" .${r.cls} ${r.color}`));
+    }
   }
 } finally { await b.close(); }
 console.log(failures ? `\n${failures} contrast issue(s)` : '\nNo contrast issues found.');

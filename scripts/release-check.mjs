@@ -55,6 +55,15 @@ for (const d of ['vulnerability-dashboard', 'tic-tac-toe']) {
   if (existsSync(`projects/${d}/media`)) add('DECIDE', `projects/${d}/media: real screenshots — confirm you are happy to publish them (team project)`);
 }
 
+// ── Languages ──
+{
+  const { check: checkTranslations } = await import('./i18n.mjs');
+  const { problems, report } = checkTranslations();
+  if (problems.length) add('BLOCKER', `Translations incomplete or inconsistent (${problems.length} problem(s)) — run npm run i18n:check`);
+  else add('OK', `All ${Object.keys(report).length + 1} languages complete (${Object.values(report)[0].total} strings each)`);
+  add('DECIDE', 'Translations (de, fr, es, sn) have not been reviewed by native speakers — ChiShona especially should be checked before publishing');
+}
+
 // ── Secrets ──
 let tracked = [];
 try { tracked = execSync('git ls-files', { encoding: 'utf8' }).split('\n').filter(Boolean); } catch { add('DECIDE', 'Could not run git to check tracked files'); }

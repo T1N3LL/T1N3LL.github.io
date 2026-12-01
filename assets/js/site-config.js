@@ -12,6 +12,13 @@ window.SITE_CONFIG = {
    */
   defaultTheme: 'thoughtful',
 
+  /*
+   * PUBLISHED DEFAULT LANGUAGE
+   * What visitors see until they pick a language themselves or open a ?lang= link.
+   * One of: 'en' | 'de' | 'sn' | 'fr' | 'es'  (English is written in the HTML; the others live in assets/i18n/)
+   */
+  defaultLanguage: 'en',
+
   /* Public address of the site, used for "Copy link to this design" when previewing from a local file. */
   siteUrl: 'https://t1n3ll.github.io/',
 

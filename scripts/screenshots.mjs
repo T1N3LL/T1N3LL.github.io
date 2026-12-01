@@ -70,17 +70,49 @@ try {
       await b.clearStorage().catch(() => {});
     }
   }
+
+  // ── Languages: every language in every design (phone), plus desktop, dialog, case study and legal page per language ──
+  const LANGS = ['en', 'de', 'sn', 'fr', 'es'];
+  const LANG_NAMES = { en: 'English', de: 'Deutsch', sn: 'ChiShona', fr: 'Français', es: 'Español' };
+  for (const [i, lang] of LANGS.entries()) {
+    const save2 = (name, buf, meta) => save(`lang-${lang}`, name, buf, { lang, ...meta });
+    for (const t of THEMES) {
+      await b.viewport(390, 844, true); await b.clearStorage().catch(() => {});
+      await b.go(`/?theme=${t}&lang=${lang}`); await b.settle(); await sleep(300);
+      save2(`390-${t}-home-first-screen`, await b.screenshot({ width: 390, height: 844 }), { w: 390, view: `${t} · home, first screen (phone)` });
+    }
+    const t = THEMES[i % THEMES.length], t2 = THEMES[(i + 1) % THEMES.length];
+    await b.viewport(1440, 900); await b.clearStorage().catch(() => {});
+    await b.go(`/?theme=${t}&lang=${lang}`); await b.settle(); await sleep(300);
+    save2(`1440-${t}-home-full`, await b.screenshot({ fullPage: true, width: 1440 }), { w: 1440, view: `${t} · home, full page (desktop)` });
+    await b.viewport(320, 640, true);
+    await b.go(`/?theme=${t2}&lang=${lang}`); await b.settle(); await sleep(300);
+    await b.click('#open-language'); await sleep(250);
+    save2(`320-${t2}-language-dialog`, await b.screenshot({ width: 320, height: 640 }), { w: 320, view: `${t2} · appearance & language dialog (320px)` });
+    await b.evaluate("document.getElementById('studio-dialog').close(); true");
+    await b.evaluate('scrollTo(0,0); true'); await b.click('.menu-toggle'); await sleep(150);
+    save2(`320-${t2}-mobile-menu`, await b.screenshot({ width: 320, height: 640 }), { w: 320, view: `${t2} · mobile menu (320px)` });
+    await b.viewport(390, 844, true);
+    await b.go(`/projects/vulnerability-dashboard/?theme=${t2}&lang=${lang}`); await b.settle(); await sleep(300);
+    save2(`390-${t2}-case-vulnerability-dashboard`, await b.screenshot({ fullPage: true, width: 390 }), { w: 390, view: `${t2} · case study (phone)` });
+    await b.viewport(1440, 900);
+    await b.go(`/impressum/?theme=${t}&lang=${lang}`); await b.settle(); await sleep(300);
+    save2(`1440-${t}-legal-impressum`, await b.screenshot({ width: 1440, height: 900 }), { w: 1440, view: `${t} · Impressum (German legal text)` });
+  }
+  await b.clearStorage().catch(() => {});
 } finally {
   await b.close();
 }
 
+const langRows = ['en', 'de', 'sn', 'fr', 'es'].map((l) => `<section><h2>Language: ${{ en: 'English', de: 'Deutsch', sn: 'ChiShona', fr: 'Français', es: 'Español' }[l]} (${l})</h2><div class="row">${shots.filter((s) => s.lang === l).map((s) =>
+  `<figure><a href="${s.file}"><img src="${s.file}" alt="${l} · ${s.view}" loading="lazy" style="max-width:${Math.min(s.w, 360)}px"></a><figcaption>${s.view}</figcaption></figure>`).join('')}</div></section>`).join('');
 const rows = THEMES.map((t) => `<section><h2>${t[0].toUpperCase() + t.slice(1)}</h2>${WIDTHS.map(({ w, label }) =>
-  `<h3>${label}</h3><div class="row">${shots.filter((s) => s.theme === t && s.w === w).map((s) =>
+  `<h3>${label}</h3><div class="row">${shots.filter((s) => s.theme === t && s.w === w && !s.lang).map((s) =>
     `<figure><a href="${s.file}"><img src="${s.file}" alt="${t} · ${s.view} · ${w}px" loading="lazy" style="max-width:${Math.min(w, 360)}px"></a><figcaption>${s.view}</figcaption></figure>`).join('')}</div>`).join('')}</section>`).join('');
 writeFileSync(join(OUT, 'index.html'), `<!doctype html><meta charset="utf-8"><title>Portfolio screenshots</title>
 <style>body{font:14px system-ui,sans-serif;margin:24px;background:#eee;color:#222}h2{margin-top:48px;border-bottom:2px solid #333}
 .row{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;padding-bottom:12px}figure{margin:0;flex:none}
 img{display:block;width:100%;border:1px solid #bbb;background:#fff}figcaption{margin-top:4px;font-size:12px;color:#555}</style>
 <h1>Portfolio screenshots — ${new Date().toISOString().slice(0, 16).replace('T', ' ')}</h1>
-<p>Captured in headless ${process.env.BROWSER ? 'browser' : 'Chrome/Edge'} from the local feature branch. Click any image for full size. Entrance animations are frozen and scroll-reveal content is shown so full-page captures are complete.</p>${rows}`);
+<p>Captured in headless ${process.env.BROWSER ? 'browser' : 'Chrome/Edge'} from the local feature branch. Click any image for full size. Entrance animations are frozen and scroll-reveal content is shown so full-page captures are complete.</p><p><a href="#languages">Jump to the language screenshots</a></p>${rows}<h1 id="languages">Languages</h1>${langRows}`);
 console.log(`\n${shots.length} screenshots → ${join(OUT, 'index.html')}`);

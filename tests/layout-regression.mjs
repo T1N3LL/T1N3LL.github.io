@@ -72,11 +72,33 @@ try {
     }
   }
 
+  // ── 1b. The same bounds in every other language (longer German/French words, ChiShona, accented text) ──
+  for (const lang of ['de', 'sn', 'fr', 'es']) {
+    for (const [w, h, pages] of [[320, 640, PAGES], [390, 844, PAGES], [1440, 900, ['/', '/projects/vulnerability-dashboard/']]]) {
+      await b.viewport(w, h, w < 800);
+      for (const t of THEMES) {
+        const failures = [];
+        for (const p of pages) {
+          await b.go(`${p}?theme=${t}&lang=${lang}`); await b.settle();
+          const m = await b.evaluate(MEASURE);
+          const shown = await b.evaluate('document.documentElement.lang');
+          if (shown !== lang) failures.push(`${p}: page language is ${shown}`);
+          if (m.pageOverflow > 0) failures.push(`${p}: page scrolls sideways by ${m.pageOverflow}px`);
+          m.outside.slice(0, 4).forEach((x) => failures.push(`${p}: outside viewport — ${x}`));
+          m.clipped.slice(0, 4).forEach((x) => failures.push(`${p}: clipped — ${x}`));
+          m.tiny.slice(0, 4).forEach((x) => failures.push(`${p}: text under ${MIN_FONT_PX}px — ${x}`));
+        }
+        check(`${lang} · ${w}px · ${t}: ${pages.length} pages fit, nothing clipped, text readable`, failures.length === 0, failures.slice(0, 8).join('\n    '));
+      }
+    }
+  }
+
   // ── 2. Appearance dialog on small screens: fits, actions visible, every control reachable by keyboard ──
-  for (const [w, h] of [[320, 640], [390, 844]]) {
+  for (const [w, h, lang] of [[320, 640, 'en'], [390, 844, 'en'], [320, 640, 'fr'], [320, 640, 'de']]) {
     await b.viewport(w, h, true);
     for (const t of THEMES) {
-      await b.go(`/?theme=${t}`);
+      const tag = lang === 'en' ? '' : ` · ${lang}`;
+      await b.go(`/?theme=${t}&lang=${lang}`); await sleep(lang === 'en' ? 0 : 200);
       await b.evaluate("document.getElementById('open-studio').focus(); true");
       await b.click('#open-studio'); await sleep(150);
       const box = await b.evaluate(`(() => {
@@ -85,7 +107,7 @@ try {
         return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, scrolls: d.scrollHeight > d.clientHeight,
           actionsVisible: reset.bottom <= r.bottom + 1 && reset.top >= r.top && copy.top >= r.top };
       })()`);
-      check(`${w}px · ${t}: dialog fits the screen and both actions are visible without scrolling`,
+      check(`${w}px${tag} · ${t}: dialog fits the screen and both actions are visible without scrolling`,
         box.top >= 0 && box.bottom <= h && box.left >= 0 && box.right <= w && box.actionsVisible, JSON.stringify(box));
 
       // Tab through the dialog: every control gets focus once, is visible when focused, and focus stays inside.
@@ -93,7 +115,7 @@ try {
       const first = await b.evaluate("document.activeElement.matches('#studio-dialog [data-close]') ? 'close' : document.activeElement.tagName");
       const visited = [first];
       let trapped = true, hidden = [];
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < 7; i++) {
         await b.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
         await b.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
         await sleep(60);
@@ -107,32 +129,32 @@ try {
           const r = a.getBoundingClientRect(), dr = d.getBoundingClientRect(), foot = d.querySelector('.studio-footer').getBoundingClientRect();
           const inFooter = !!a.closest('.studio-footer');
           const visible = r.top >= dr.top - 1 && r.bottom <= dr.bottom + 1 && (inFooter || r.bottom <= foot.top + 1);
-          return { inside: true, key: a.matches('[data-copy]') ? 'copy' : a.matches('[data-reset]') ? 'reset' : a.matches('[data-close]') ? 'close' : a.name === 'portfolio-theme' ? 'options' : a.tagName, visible };
+          return { inside: true, key: a.matches('[data-copy]') ? 'copy' : a.matches('[data-reset]') ? 'reset' : a.matches('[data-close]') ? 'close' : a.name === 'portfolio-theme' ? 'options' : a.name === 'portfolio-language' ? 'languages' : a.tagName, visible };
         })()`);
         if (!f.inside) { trapped = false; break; }
         if (f.outside) continue;
         visited.push(f.key);
         if (!f.visible) hidden.push(f.key);
       }
-      const all = ['close', 'options', 'copy', 'reset'].every((k) => visited.includes(k));
-      check(`${w}px · ${t}: keyboard reaches close, design options, copy and reset; focus stays in the dialog and is never hidden`, trapped && all && hidden.length === 0, `visited ${visited.join(',')} hidden ${hidden.join(',')}`);
+      const all = ['close', 'options', 'languages', 'copy', 'reset'].every((k) => visited.includes(k));
+      check(`${w}px${tag} · ${t}: keyboard reaches close, design and language options, copy and reset; focus stays in the dialog and is never hidden`, trapped && all && hidden.length === 0, `visited ${visited.join(',')} hidden ${hidden.join(',')}`);
       await b.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
       await b.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
       await sleep(120);
       const after = await b.evaluate("({ open: document.getElementById('studio-dialog').open, focus: document.activeElement.id })");
-      check(`${w}px · ${t}: Escape closes the dialog and returns focus to the Appearance button`, !after.open && after.focus === 'open-studio', JSON.stringify(after));
+      check(`${w}px${tag} · ${t}: Escape closes the dialog and returns focus to the Appearance button`, !after.open && after.focus === 'open-studio', JSON.stringify(after));
     }
   }
 
   // ── 3. Creative stickers never cover the headline or intro ──
-  for (const [w, h] of [[1440, 900], [1180, 800], [1024, 768], [800, 900]]) {
+  for (const [w, h, lang] of [[1440, 900, 'en'], [1180, 800, 'en'], [1024, 768, 'en'], [800, 900, 'en'], [1440, 900, 'de'], [1440, 900, 'fr'], [1440, 900, 'es'], [1440, 900, 'sn'], [1280, 800, 'de'], [1180, 800, 'fr']]) {
     await b.viewport(w, h);
-    await b.go('/?theme=creative'); await b.settle();
+    await b.go(`/?theme=creative&lang=${lang}`); await b.settle();
     const hits = await b.evaluate(`(() => {
       const rects = [...document.querySelectorAll('#hero h1 .hero-headline, #hero .hero-intro, #hero .hero-kicker, #hero .hero-actions a, #hero .hero-social a')].filter(e => e.offsetParent).map(e => e.getBoundingClientRect());
       return [...document.querySelectorAll('.sticker')].filter(s => s.offsetParent).filter(s => { const r = s.getBoundingClientRect(); return rects.some(t => r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top); }).map(s => s.textContent);
     })()`);
-    check(`${w}px · creative: stickers do not overlap the headline, intro or buttons`, hits.length === 0, hits.join(', '));
+    check(`${w}px · creative · ${lang}: stickers do not overlap the headline, intro or buttons`, hits.length === 0, hits.join(', '));
   }
 
   // ── 4. Featured cards show the real screenshots ──

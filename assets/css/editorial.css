@@ -444,6 +444,8 @@ html[data-theme="creative"] #contact .btn:not(.btn-outline) { color: #713C65; }
 }
 /* The stickers carry real details now (longer labels), so they step aside before they could touch the headline. */
 @media (max-width: 1000px) { .hero-stickers { display: none; } }
+/* Translated headlines and intros run longer than English, so the stickers step aside earlier there. */
+@media (max-width: 1279px) { html:not([lang="en"]) .hero-stickers { display: none; } }
 @media (max-width: 950px) {
   html[data-theme="modern"] .hero-shell { grid-template-columns: 1fr; gap: 48px; }
   html[data-theme="modern"] .hero-spec { max-width: 560px; }

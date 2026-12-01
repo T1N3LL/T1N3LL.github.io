@@ -62,22 +62,30 @@
   var doc = global.document;
   var config = global.SITE_CONFIG || {};
   var root = doc.documentElement.getAttribute('data-root') || '';
-  var german = (doc.documentElement.lang || '').slice(0, 2) === 'de';
-  var T = german ? {
+  // Interface text follows the visitor's language (assets/js/i18n.js). Inside the authoritative German privacy text the
+  // settings box stays German, so it reads consistently with the surrounding legal wording.
+  function t(key, english, vars) { var I = global.PortfolioI18n; return I && I.t ? I.t(key, english, vars) : english; }
+  var DE = {
     region: 'Besucherstatistik', title: 'Anonyme Besucherstatistik?',
     text: 'Mit Ihrer Erlaubnis zähle ich Seitenaufrufe mit GoatCounter – ohne Cookies und ohne persönliches Profil.',
     details: 'Details', allow: 'Erlauben', deny: 'Nein, danke',
     statusOn: 'Sie haben der Besucherstatistik zugestimmt.', statusOff: 'Die Besucherstatistik ist für Sie ausgeschaltet.',
     statusAsk: 'Sie haben noch keine Wahl getroffen.', inactive: 'Die Besucherstatistik ist auf dieser Website derzeit nicht aktiv.',
     saved: 'Ihre Wahl wurde gespeichert.'
-  } : {
-    region: 'Visitor statistics', title: 'Anonymous visit statistics?',
-    text: 'With your permission I count page visits with GoatCounter — no cookies and no personal profile.',
-    details: 'Details', allow: 'Allow', deny: 'No thanks',
-    statusOn: 'You allowed visitor statistics.', statusOff: 'Visitor statistics are off for you.',
-    statusAsk: 'You have not made a choice yet.', inactive: 'Visitor statistics are currently not active on this site.',
-    saved: 'Your choice has been saved.'
   };
+  function strings(context) {
+    var holder = context && context.closest ? context.closest('[lang]') : null;
+    var lang = (holder ? holder.getAttribute('lang') : doc.documentElement.lang) || '';
+    if (lang.slice(0, 2) === 'de') return DE;
+    return {
+      region: t('analytics.region', 'Visitor statistics'), title: t('analytics.title', 'Anonymous visit statistics?'),
+      text: t('analytics.text', 'With your permission I count page visits with GoatCounter — no cookies and no personal profile.'),
+      details: t('analytics.details', 'Details'), allow: t('analytics.allow', 'Allow'), deny: t('analytics.deny', 'No thanks'),
+      statusOn: t('analytics.status-on', 'You allowed visitor statistics.'), statusOff: t('analytics.status-off', 'Visitor statistics are off for you.'),
+      statusAsk: t('analytics.status-ask', 'You have not made a choice yet.'), inactive: t('analytics.inactive', 'Visitor statistics are currently not active on this site.'),
+      saved: t('analytics.saved', 'Your choice has been saved.')
+    };
+  }
 
   function readConsent() { try { return global.localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
   function writeConsent(v) { try { global.localStorage.setItem(CONSENT_KEY, v); } catch (e) { /* ignore */ } }
@@ -124,15 +132,19 @@
     hideBanner();
     current = decide(config, env());
     if (current.state === 'on') load();
-    renderSettings(T.saved);
+    renderSettings(true);
   }
-  function showBanner() {
-    banner = doc.createElement('section');
-    banner.className = 'consent-banner';
+  function fillBanner() {
+    var T = strings(doc.documentElement);
     banner.setAttribute('aria-label', T.region);
     banner.innerHTML = '<p><strong>' + T.title + '</strong> ' + T.text + ' <a href="' + root + 'datenschutz/">' + T.details + '</a></p>' +
       '<div class="consent-actions"><button type="button" class="btn btn-outline" data-consent="granted">' + T.allow + '</button>' +
       '<button type="button" class="btn btn-outline" data-consent="denied">' + T.deny + '</button></div>';
+  }
+  function showBanner() {
+    banner = doc.createElement('section');
+    banner.className = 'consent-banner';
+    fillBanner();
     banner.addEventListener('click', function (e) {
       var b = e.target.closest('[data-consent]');
       if (b) choose(b.getAttribute('data-consent'));
@@ -141,9 +153,11 @@
   }
 
   /** On the privacy page: let visitors see and change their choice at any time. */
-  function renderSettings(message) {
+  function renderSettings(saved) {
     var box = doc.querySelector('[data-analytics-settings]');
     if (!box) return;
+    var T = strings(box);
+    var message = saved ? T.saved : '';
     var configured = decide(config, { http: true, optOut: false, consent: 'granted' }).state === 'on';
     if (!configured) { box.innerHTML = '<p>' + T.inactive + '</p>'; return; }
     var c = readConsent();
@@ -160,6 +174,8 @@
   if (current.state === 'on') load();
   else if (current.state === 'ask' && !doc.querySelector('[data-analytics-settings]')) showBanner();
   renderSettings();
+  // Re-render interface text when the visitor switches language.
+  doc.addEventListener('portfolio:languagechange', function () { if (banner) fillBanner(); renderSettings(); });
 
   global.PortfolioAnalytics = {
     get state() { return current.state; },

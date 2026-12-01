@@ -785,6 +785,8 @@ h2 {
 
 .form-group input,
 .form-group textarea {
+  width: 100%;
+  min-width: 0; /* fill the column instead of the browser's default input width (overflowed at ~800–1050 px) */
   background: var(--surface2);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -902,6 +904,20 @@ h2 {
 }
 
 /* ─── RESPONSIVE ─── */
+/* Mid-size screens show the full Classic navigation: keep the header on one line by making Appearance icon-only
+   (as on phones); the language button keeps its code. */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .studio-trigger:not(.lang-trigger) .trigger-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .studio-trigger, .menu-toggle { padding-inline: 0.75rem; }
+  .nav-actions { gap: 0.5rem; }
+  .nav-links { gap: 1.5rem; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: 0.8rem; letter-spacing: 0.03em; }
+  .nav-contact { display: none; } /* "Get in touch" stays in the hero and the Contact link */
+}
+
 @media (max-width: 760px) {
   .site-header.menu-open .nav-links { gap: 0; }
   .site-header.menu-open .nav-links a { color: var(--text); }

@@ -75,6 +75,40 @@ npm run render:icons     # re-render the PNG favicons after changing assets/bran
 
 Visitors who already picked a design themselves keep their own choice until they press "Use published default".
 
+## Languages
+
+The site is available in **five languages**: English (`en`, default), Deutsch (`de`), ChiShona (`sn`), Français (`fr`) and Español (`es`).
+Each language is named in itself in the switcher; no flags are used.
+
+**How visitors switch:** the globe button in the header (it shows the current code, e.g. `EN`) opens the Appearance dialog
+with focus on the language choices. The choices are a real radio group: arrow keys move between them, and the page switches
+immediately without reloading. A short confirmation is announced to screen readers in the new language.
+
+**Which language a page shows** (same rules as the design):
+1. `?lang=de` in the URL (a shared link always wins), e.g. `https://t1n3ll.github.io/?theme=classic&lang=de`
+2. a language opened via a link earlier in this tab (survives moving between pages)
+3. the visitor's own saved choice (this browser only)
+4. `defaultLanguage` in `assets/js/site-config.js` (English)
+
+Language and design are independent and travel together: "Copy link to this design" adds both `theme` and `lang`.
+
+**How it works:** English is written in the HTML (so the site works without JavaScript and search engines read English).
+Translatable elements carry `data-i18n="key"`; translated attributes (alt text, aria labels, placeholders, page descriptions)
+carry `data-i18n-attr`. `assets/i18n/<lang>.js` holds the translations and is loaded only when that language is chosen.
+`<html lang>` follows the chosen language; untranslated passages are marked `lang="en"` automatically.
+Names, technologies, code and official module titles are marked `translate="no"` and stay as they are.
+
+**Legal pages:** the German Impressum and Datenschutzerklärung are the authoritative texts and are never translated
+(they are marked `lang="de"`). In other languages the page around them is translated and a short note explains that the
+German text is binding. The CV PDF is the same approved file in every language.
+
+**Editing text:** after changing or adding English text, run `npm run i18n:mark` (adds keys to new text; existing keys never
+move), then `npm run i18n:check` (lists missing, unused or markup-changed translations per language). `npm test` fails while
+any language is incomplete. `node scripts/i18n.mjs extract` prints every English source string by key.
+
+**Review status:** the German, French, Spanish and ChiShona translations were prepared with AI assistance and have not been
+reviewed by native speakers. ChiShona in particular should be checked by a fluent speaker before publication.
+
 ## Owner settings
 
 | What | Where | Notes |

@@ -113,13 +113,15 @@ test('no API keys or .env files can be committed', () => {
 test('every page links to Impressum and Datenschutz, and both pages exist in German and are not indexed', () => {
   for (const f of PAGES) {
     const h = read(f);
-    assert.match(h, /<a href="[^"]*impressum\/">Impressum<\/a>/, `${f}: footer link to Impressum`);
-    assert.match(h, /<a href="[^"]*datenschutz\/">Datenschutz<\/a>/, `${f}: footer link to Datenschutz`);
+    assert.match(h, /<a href="[^"]*impressum\/"[^>]*>Impressum<\/a>/, `${f}: footer link to Impressum`);
+    assert.match(h, /<a href="[^"]*datenschutz\/"[^>]*>Datenschutz<\/a>/, `${f}: footer link to Datenschutz`);
     assert.ok(h.indexOf('analytics.js') > h.indexOf('site.js'), `${f}: analytics.js after site.js`);
   }
   for (const f of ['impressum/index.html', 'datenschutz/index.html']) {
     const h = read(f);
-    assert.match(h, /<html lang="de"/);
+    // The legal text itself is German and authoritative; the page chrome follows the visitor's language.
+    assert.match(h, /<article lang="de">/);
+    assert.match(h, /<html lang="en"/);
     assert.match(h, /<meta name="robots" content="noindex">/);
   }
   assert.match(read('datenschutz/index.html'), /data-analytics-settings/, 'privacy page lets visitors change their statistics choice');

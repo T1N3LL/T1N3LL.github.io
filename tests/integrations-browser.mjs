@@ -175,8 +175,9 @@ try {
     await viewport(1440, 900);
     await b.clearStorage(); await go(`/?theme=${t}`);
     await clickAndLoad('.site-footer a[href="impressum/"]');
-    const imp = await evaluate("({ path: location.pathname, h1: document.querySelector('h1').textContent, theme: document.documentElement.dataset.theme, lang: document.documentElement.lang })");
-    check(`${t}: footer → Impressum (German page, design kept)`, imp.path === '/impressum/' && imp.h1 === 'Impressum' && imp.theme === t && imp.lang === 'de', JSON.stringify(imp));
+    // The legal text is German (marked on <article>); the surrounding page follows the visitor's language.
+    const imp = await evaluate("({ path: location.pathname, h1: document.querySelector('h1').textContent, theme: document.documentElement.dataset.theme, lang: document.querySelector('article').lang })");
+    check(`${t}: footer → Impressum (German legal text, design kept)`, imp.path === '/impressum/' && imp.h1 === 'Impressum' && imp.theme === t && imp.lang === 'de', JSON.stringify(imp));
     await clickAndLoad('.back-link');
     check(`${t}: Impressum → back to the home page`, (await evaluate('location.pathname')) === '/');
   }

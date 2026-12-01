@@ -112,7 +112,7 @@ async function main() {
     await clearStorage();
     await go('/');
     await click('#open-studio');
-    check('Appearance dialog opens as a modal', await evaluate("document.getElementById('studio-dialog').open && document.querySelectorAll('#studio-dialog input[type=radio]').length === 4"));
+    check('Appearance dialog opens as a modal', await evaluate("document.getElementById('studio-dialog').open && document.querySelectorAll('#studio-dialog input[name=portfolio-theme]').length === 4 && document.querySelectorAll('#studio-dialog input[name=portfolio-language]').length === 5"));
     check('the current design is pre-selected in the dialog', await evaluate("document.querySelector('#studio-dialog input[value=thoughtful]').checked"));
     await click('#studio-dialog input[value=modern]');
     check('choosing Modern applies it immediately', (await theme()) === 'modern');

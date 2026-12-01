@@ -89,7 +89,9 @@ for (const page of pages) {
     }
     assert.match(h, /class="brand"[^>]*aria-label="Rinell Masango — Home"/, 'RTM logo link needs an accessible name');
     assert.match(h, /id="open-studio"/, 'Appearance control present');
-    assert.match(h, /<title>[^<]*Rinell Masango[^<]*<\/title>/);
+    assert.match(h, /<title[^>]*>[^<]*Rinell Masango[^<]*<\/title>/);
+    assert.ok(h.indexOf('theme.js') < h.indexOf('i18n.js') && h.indexOf('i18n.js') < h.indexOf('site.js'), 'theme → i18n → site script order');
+    assert.match(h, /id="open-language"/, 'language control present');
     assert.match(h, /rel="icon"/);
   });
 }
@@ -108,7 +110,7 @@ test('featured project cards show real screenshots; secondary cards keep illustr
   const cards = home.split('<article class="project-card ').slice(1);
   for (const c of cards.filter((x) => x.startsWith('is-featured'))) {
     assert.match(c, /<img class="project-shot" src="projects\/[a-z-]+\/media\/[a-z-]+\.webp" width="\d+" height="\d+" alt="Screenshot of [^"]{20,}"/);
-    assert.match(c, /class="shot-label">Real screenshot/);
+    assert.match(c, /class="shot-label"[^>]*>Real screenshot/);
   }
   for (const c of cards.filter((x) => x.startsWith('is-secondary'))) assert.doesNotMatch(c, /project-shot/);
 });
