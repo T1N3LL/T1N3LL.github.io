@@ -44,7 +44,8 @@ if (asof) {
   add(months > 6 ? 'DECIDE' : 'INFO', `Academic figures (ECTS, average, Classic "ECTS Earned") are dated ${asof[1]}-${asof[2]}${months > 6 ? ' — more than 6 months old, refresh them from your latest transcript' : ' — refresh after each semester'}`);
 }
 const badges = (home.match(/badge-done" data-for="classic">completed/g) || []).length;
-if (badges) add('DECIDE', `Classic Courses: ${badges} "completed" badges — confirm every module group is fully completed, or change/remove the badges`);
+// Owner confirmed (transcript of 23 Nov 2026): all 21 compulsory modules passed. Re-check if a course group gains a module not yet taken.
+if (badges) add('INFO', `Classic Courses: ${badges} "completed" badges — confirmed by the owner's transcript (Nov 2026); keep in step if course groups change`);
 for (const d of readdirSync('projects')) {
   const visible = read(`projects/${d}/index.html`).replace(/<!--[\s\S]*?-->/g, '');
   if (!/case-owner/.test(visible)) add('INFO', `projects/${d}: "My role" / "What I learned" not published yet (optional; needs your verified wording)`);
