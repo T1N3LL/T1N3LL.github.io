@@ -25,6 +25,7 @@ else add('OK', 'legalPagesComplete is true');
 const a = cfg.analytics || {};
 if (a.enabled && !cfg.legalPagesComplete) add('BLOCKER', 'analytics.enabled is true but the legal pages are not complete (the site will not count until they are)');
 if (a.enabled && !/^[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?$/.test(a.goatcounterCode || '')) add('BLOCKER', 'analytics.enabled is true but goatcounterCode is missing or invalid');
+if (a.enabled && existsSync('datenschutz/index.html') && !/GoatCounter/.test(read('datenschutz/index.html'))) add('BLOCKER', 'analytics.enabled is true but the privacy page does not describe GoatCounter yet (text in README "Visitor statistics")');
 if (!a.enabled) add('INFO', 'Visitor statistics are switched off (analytics.enabled: false) — fine to launch without them');
 else add('OK', `Visitor statistics enabled for ${a.goatcounterCode}.goatcounter.com (consent prompt: ${a.requireConsent === false ? 'OFF' : 'on'})`);
 if (a.enabled && a.requireConsent === false) add('DECIDE', 'Consent prompt is switched off — only do this after confirming it is not legally required for your setup');

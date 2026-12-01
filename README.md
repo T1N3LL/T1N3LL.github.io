@@ -95,7 +95,7 @@ The site is prepared for [GoatCounter](https://www.goatcounter.com), a privacy-f
 
 ### Setting it up
 
-1. Finish the legal pages first (see below).
+1. Finish the legal pages first (see below), then replace section 6 "Besucherstatistik" of `datenschutz/index.html` with the GoatCounter text below and fill in the retention period. `npm run check:release` blocks while statistics are enabled but the privacy page does not mention GoatCounter.
 2. Create an account at <https://www.goatcounter.com/signup>. You choose a **site code** there, e.g. `rinell` → your dashboard is `https://rinell.goatcounter.com`. GoatCounter asks for an email address. Their terms say the hosted service is free for reasonable personal use.
 3. In the GoatCounter settings, check how your dashboard can be viewed and keep it private. Leave **"Allow adding visitor counts on your website"** off (it is off by default).
 4. In `assets/js/site-config.js`, set:
@@ -105,6 +105,18 @@ The site is prepared for [GoatCounter](https://www.goatcounter.com), a privacy-f
    The site code is public by design (it appears in the page). It is **not** a password.
 5. Run `npm test` and `npm run check:release`, then deploy.
 6. Read your numbers in the GoatCounter dashboard (choose the last 7 days as the period), or locally with `npm run stats`.
+
+Privacy-page text to use when you switch statistics on (keep the `data-analytics-settings` element, which shows each visitor's choice and lets them change it):
+
+```html
+<h2>6. Besucherstatistik mit GoatCounter (nur mit Ihrer Einwilligung)</h2>
+<p>Wenn Sie zustimmen, erfasse ich mit GoatCounter eine anonyme Besucherstatistik. Anbieter ist GoatCounter.com, betrieben von Martin Tournoij, Irland; die Daten werden laut Anbieter auf Servern der Hetzner Online GmbH in Finnland und Deutschland gespeichert. Das Zählskript wird erst nach Ihrer Einwilligung geladen.</p>
+<p>Erfasst werden die aufgerufene Seite, die verweisende Seite, Browser, Betriebssystem, Bildschirmbreite, Sprache und das aus der IP-Adresse abgeleitete Land sowie Klicks auf den Lebenslauf, Profil- und Projektlinks und E-Mail-Links. GoatCounter setzt keine Cookies und speichert weder IP-Adresse noch vollständige Browserkennung; zur Erkennung wiederholter Aufrufe wird höchstens 8 Stunden eine Sitzungskennung im Arbeitsspeicher gehalten. Ich sehe nur zusammengefasste Zahlen.</p>
+<p>Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit mit Wirkung für die Zukunft widerrufen können. Bei „Do Not Track“ oder „Global Privacy Control“ wird nichts erfasst. Speicherdauer: [festlegen].</p>
+<div data-analytics-settings></div>
+```
+
+Check GoatCounter's current privacy policy (<https://www.goatcounter.com/privacy>) for changes before using the text. The section above matches its version of 8 June 2025.
 
 Keep `requireConsent: true` unless you have confirmed that a consent prompt is not legally required for your setup. GoatCounter's own documentation says it "probably" does not need one, but explicitly says this is not legal advice.
 
@@ -122,7 +134,7 @@ Keep `requireConsent: true` unless you have confirmed that a consent prompt is n
 
 `/impressum/` and `/datenschutz/` are linked from every page footer. They are **drafts**: every detail I could not know or verify is marked in yellow (`ANGABE ERFORDERLICH` = you must supply it, `BITTE PRÜFEN` = you must confirm it). Both pages are `noindex`, so search engines do not list them.
 
-They describe only what this site actually does: GitHub Pages hosting, self-hosted fonts, the design choice in local storage, optional GoatCounter with consent, email contact and plain profile links. They are not legal advice. Have them checked before publishing.
+They are kept short and describe only what this site actually does: GitHub Pages hosting and access logs, email contact (Gmail), the design choice in local storage, no third-party resources, plain profile links, and no visitor statistics (switched off for the first release). The Impressum follows § 18 Abs. 1 MStV. Only the postal address is still missing. They are not legal advice. Have them checked before publishing.
 
 When every marker is resolved, set `legalPagesComplete: true` in `site-config.js`. `npm test` fails if that flag is true while markers remain.
 

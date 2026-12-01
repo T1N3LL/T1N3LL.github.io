@@ -187,3 +187,8 @@ test('no student identifiers, birth dates or official transcripts are published'
   const docs = tracked.filter((f) => /transcript|abschluss|zeugnis|resume_\d{4}|^private\//i.test(f));
   assert.deepEqual(docs, [], 'private documents must not be tracked by git');
 });
+
+test('statistics can only be switched on once the privacy page describes them', () => {
+  if (config().analytics.enabled) assert.match(read('datenschutz/index.html'), /GoatCounter/, 'describe GoatCounter on the privacy page before enabling it');
+  else assert.match(read('datenschutz/index.html'), /keine Besucherstatistik/, 'privacy page says that no statistics are collected');
+});
