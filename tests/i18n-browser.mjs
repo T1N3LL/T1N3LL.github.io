@@ -130,7 +130,7 @@ try {
   const acc = await evaluate("document.body.innerText.includes('Développement agile') || document.body.innerText.includes('À propos')");
   await go('/?theme=thoughtful&lang=sn');
   const sn = await evaluate("({ text: document.querySelector('#about h2').textContent, font: document.fonts.check('16px \"DM Sans\"') })");
-  check('accented French text and ChiShona text render (no missing glyph fallback in the site fonts)', acc && /Mugadziri/.test(sn.text) && sn.font, JSON.stringify({ acc, sn }));
+  check('accented French text and ChiShona text render (no missing glyph fallback in the site fonts)', acc && sn.text.replace(/\s+/g, '') === plain(dict.sn['a-developer-who-cares-about-craft']).replace(/\s+/g, '') && sn.font, JSON.stringify({ acc, sn }));
 
   // ── 10. Mobile menu and language button at 320 px in every language ──
   await b.viewport(320, 640, true);
