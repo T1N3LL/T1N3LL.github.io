@@ -5,3 +5,9 @@ qa-screenshots/
 .env
 .env.*
 *.local
+
+# Private documents — transcripts, old CVs, CV drafts, legal working notes. Never commit.
+private/
+*transcript*.pdf
+abschluss*.pdf
+*Resume_*.pdf

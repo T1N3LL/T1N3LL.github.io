@@ -38,6 +38,11 @@ else add('OK', 'XING link configured');
 // ── Content that needs the owner's confirmation ──
 const home = read('index.html');
 if (/15\+<\/span><span class="stat-label">Core Courses Completed/.test(home)) add('DECIDE', 'Classic About: "15+ Core Courses Completed" — confirm the number (original wording from the first version of the site)');
+const asof = home.match(/data-academic-asof="(\d{4})-(\d{2})"/);
+if (asof) {
+  const months = (new Date().getFullYear() - +asof[1]) * 12 + (new Date().getMonth() + 1 - +asof[2]);
+  add(months > 6 ? 'DECIDE' : 'INFO', `Academic figures (ECTS, average, Classic "ECTS Earned") are dated ${asof[1]}-${asof[2]}${months > 6 ? ' — more than 6 months old, refresh them from your latest transcript' : ' — refresh after each semester'}`);
+}
 const badges = (home.match(/badge-done" data-for="classic">completed/g) || []).length;
 if (badges) add('DECIDE', `Classic Courses: ${badges} "completed" badges — confirm every module group is fully completed, or change/remove the badges`);
 for (const d of readdirSync('projects')) {

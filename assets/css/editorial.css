@@ -176,9 +176,17 @@ h2 { font: 500 clamp(2.4rem,4vw,4rem)/1.14 var(--heading-font); letter-spacing: 
 .learning-number { font: 500 .7rem var(--mono-font); color: var(--accent); }
 .learning-card h3 { font: 500 1.15rem/1.3 var(--heading-font); letter-spacing: -.02em; margin: 18px 0 9px; }
 .learning-card p { color: var(--muted); font-size: .8rem; line-height: 1.75; margin: 0; }
-.education-banner { display: flex; gap: 15px; align-items: center; justify-content: space-between; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: 26px; padding-top: 23px; color: var(--muted); font-size: .83rem; }
-.education-banner p { margin: 0; }
-.education-banner strong { color: var(--ink); }
+/* Academic record (figures dated via data-academic-asof; refresh each semester) */
+.academic-record { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 23px; }
+.academic-record dl { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px 26px; margin: 0; }
+.academic-fact { min-width: 0; }
+.academic-fact--wide { grid-column: span 2; }
+.academic-fact--full { grid-column: 1 / -1; }
+.academic-fact dt { font: 500 .72rem var(--mono-font); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.academic-fact dd { margin: 0; color: var(--ink); font-size: .85rem; line-height: 1.6; overflow-wrap: anywhere; }
+.academic-fact dd strong { font: 500 1.5rem/1 var(--heading-font); letter-spacing: -.02em; margin-right: 4px; }
+.academic-note { display: block; color: var(--muted); font-size: .74rem; margin-top: 4px; }
+.academic-asof { margin: 18px 0 0; color: var(--muted); font-size: .76rem; }
 
 /* Contact */
 #contact { background: var(--primary); color: #FFFDF7; }
@@ -280,6 +288,9 @@ html[data-theme="modern"] .learning-grid { gap: 0; border-top: 1px solid var(--l
 html[data-theme="modern"] .learning-card { border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: var(--paper); padding: 26px 24px 28px; }
 html[data-theme="modern"] .learning-number { font-size: 1.5rem; color: #66798F; }
 html[data-theme="modern"] .learning-card h3 { font-weight: 700; margin-top: 14px; }
+html[data-theme="modern"] .academic-record { border-top: 2px solid var(--ink); }
+html[data-theme="modern"] .academic-fact { border-left: 1px solid var(--line); padding-left: 14px; }
+html[data-theme="modern"] .academic-fact dt { color: var(--muted); }
 
 html[data-theme="modern"] #contact { background: #172C48; }
 html[data-theme="modern"] .contact-grid { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; }
@@ -357,6 +368,8 @@ html[data-theme="creative"] .learning-card:nth-child(4) { --note: #E6E0F5; --til
 html[data-theme="creative"] .learning-card:nth-child(5) { --note: #FFF0CE; --tilt: -1.2deg; }
 html[data-theme="creative"] .learning-card:nth-child(6) { --note: #F9D9E4; --tilt: .9deg; }
 html[data-theme="creative"] .learning-card p { color: #5E4A5D; }
+html[data-theme="creative"] .academic-record { border-top: 2px dashed var(--line); }
+html[data-theme="creative"] .academic-fact dt { color: #8E3520; }
 
 /* Contact with a scalloped edge */
 html[data-theme="creative"] #contact { position: relative; background: #713C65; }
@@ -399,6 +412,7 @@ html[data-theme="creative"] #contact .btn:not(.btn-outline) { color: #713C65; }
   .project-grid { grid-template-columns: 1fr; }
   .about-grid { grid-template-columns: 1fr; gap: 15px; }
   .learning-grid { grid-template-columns: repeat(2,1fr); }
+  .academic-record dl { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .contact-grid { flex-direction: column; align-items: flex-start; padding-block: 72px; }
   .contact-links { justify-content: flex-start; }
 }
@@ -417,6 +431,8 @@ html[data-theme="creative"] #contact .btn:not(.btn-outline) { color: #713C65; }
   .project-body, html[data-theme="modern"] .project-body, html[data-theme="creative"] .project-body { padding: 23px; }
   .game-board { grid-template-columns: repeat(3,46px); grid-template-rows: repeat(3,46px); }
   .learning-grid, .about-focus { grid-template-columns: 1fr; }
+  .academic-record dl { grid-template-columns: 1fr; }
+  .academic-fact--wide { grid-column: auto; }
   .contact-links { width: 100%; }
   .contact-links .btn { width: 100%; }
 }

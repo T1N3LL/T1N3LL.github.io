@@ -171,3 +171,19 @@ test('npm run stats refuses to run without a key and explains where to put it', 
   assert.equal(out.code, 2);
   assert.match(out.stderr, /GOATCOUNTER_API_KEY/);
 });
+
+// ── Academic content and private documents ──
+test('academic figures are dated and never claim a finished degree', () => {
+  const home = read('index.html');
+  assert.match(home, /data-academic-asof="\d{4}-\d{2}"/, 'academic record carries an as-of date');
+  assert.match(home, /as of [A-Z][a-z]+ \d{4}/, 'visible "as of" wording next to changeable figures');
+  assert.match(home, /in progress/, 'degree is described as in progress');
+  assert.doesNotMatch(home, /\b(graduated|graduate of|B\.?Sc\.? completed|degree completed)\b/i);
+});
+
+test('no student identifiers, birth dates or official transcripts are published', () => {
+  for (const f of PAGES) assert.doesNotMatch(read(f), /Matrikel|matriculation number|student (id|number)|date of birth|Geburtsdatum/i, f);
+  const tracked = execSync('git ls-files', { cwd: ROOT, encoding: 'utf8' }).split('\n');
+  const docs = tracked.filter((f) => /transcript|abschluss|zeugnis|resume_\d{4}|^private\//i.test(f));
+  assert.deepEqual(docs, [], 'private documents must not be tracked by git');
+});

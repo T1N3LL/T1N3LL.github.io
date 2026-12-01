@@ -549,6 +549,42 @@ h2 {
   background: rgba(52, 211, 153, 0.05);
 }
 
+/* Academic record (shared markup with the editorial themes) */
+.academic-record {
+  margin-top: 1.5rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+}
+.academic-record dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+}
+.academic-fact { min-width: 0; }
+.academic-fact--wide { grid-column: span 2; }
+.academic-fact--full { grid-column: 1 / -1; }
+.academic-fact dt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--accent3);
+  margin-bottom: 0.3rem;
+}
+.academic-fact dt::before { content: '// '; }
+.academic-fact dd { margin: 0; color: var(--text); font-size: 0.85rem; line-height: 1.6; overflow-wrap: anywhere; }
+.academic-fact dd strong {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-right: 0.3rem;
+  color: var(--accent);
+}
+.academic-note { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 0.25rem; }
+.academic-asof { margin: 1rem 0 0; color: var(--muted); font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; }
+
 /* ─── PROJECTS ─── */
 #work { background: var(--bg); }
 
@@ -876,12 +912,15 @@ h2 {
   .contact-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
   .form-row { grid-template-columns: 1fr; }
   .about-stats { grid-template-columns: 1fr 1fr; }
+  .academic-record dl { grid-template-columns: 1fr 1fr; }
   .nav-contact { display: none; }
   .section { padding: 5rem 6vw; }
 }
 
 @media (max-width: 480px) {
   .learning-card { flex-wrap: wrap; }
+  .academic-record dl { grid-template-columns: 1fr; }
+  .academic-fact--wide { grid-column: auto; }
   .about-stats { grid-template-columns: 1fr; }
   .stat-num { font-size: 1.9rem; }
   .hero-actions .btn { flex: 1 1 100%; }

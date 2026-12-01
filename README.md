@@ -126,6 +126,12 @@ They describe only what this site actually does: GitHub Pages hosting, self-host
 
 When every marker is resolved, set `legalPagesComplete: true` in `site-config.js`. `npm test` fails if that flag is true while markers remain.
 
+## Academic figures
+
+The "Always learning" / "What I've learned" section shows an academic record (programme, ECTS, current average, strongest modules), and Classic's About cards show the ECTS count. These numbers change every semester. They are dated by `data-academic-asof="YYYY-MM"` on `.academic-record` in `index.html` and by the visible "as of …" line. When you update them from a new transcript, change both. `npm run check:release` reminds you once they are more than 6 months old.
+
+Private working files (transcripts, old CVs, CV drafts, legal notes) belong in `private/`, which is git-ignored. The repository is public, so never commit an official transcript.
+
 ## Brand / logo
 
 - `assets/brand/rtm-logo.svg`: RTM lettermark (navy `#12345B` letters, red `#C7373D` accent on the R's leg).
