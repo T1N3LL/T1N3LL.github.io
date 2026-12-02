@@ -60,19 +60,21 @@
     }
     return widest;
   }
-  /** Width a heading's lines can actually use (its own box, but never wider than its parent's content box). */
+  /** Width a heading's lines can actually use: its own content box, but never wider than any ancestor's content box
+      (an ancestor stretched by this very heading's long word must not count as room). */
   function lineWidth(el) {
-    var parent = el.parentElement;
-    // Skip wrappers without a box of their own (display: contents) to the nearest ancestor that sets the line width.
-    while (parent.parentElement && (!parent.clientWidth || getComputedStyle(parent).display === 'contents')) parent = parent.parentElement;
-    var ps = getComputedStyle(parent), es = getComputedStyle(el);
-    var own = el.clientWidth - parseFloat(es.paddingLeft) - parseFloat(es.paddingRight);
-    var room = parent.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - parseFloat(es.paddingLeft) - parseFloat(es.paddingRight);
-    return Math.min(own, room);
+    var es = getComputedStyle(el), pad = parseFloat(es.paddingLeft) + parseFloat(es.paddingRight);
+    var room = el.clientWidth - pad;
+    for (var a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+      var as = getComputedStyle(a);
+      if (!a.clientWidth || as.display === 'contents' || as.display === 'inline') continue;
+      room = Math.min(room, a.clientWidth - parseFloat(as.paddingLeft) - parseFloat(as.paddingRight) - pad);
+    }
+    return Math.min(room, document.documentElement.clientWidth - pad);
   }
   function fitHeadings() {
-    // Headings, plus Classic's large stat numbers (e.g. UX/UI), which behave like display type.
-    document.querySelectorAll('main h1, main h2, main h3, main .stat-num').forEach(function (el) {
+    // Headings, plus display-size text that behaves like them (Classic's stat numbers, the About lead line).
+    document.querySelectorAll('main h1, main h2, main h3, main .stat-num, main .about-lead').forEach(function (el) {
       if (el.style.fontSize) el.style.fontSize = '';
       if (!el.offsetParent) return;
       var base = parseFloat(getComputedStyle(el).fontSize);
@@ -94,6 +96,14 @@
   // Glyphs needed only by translated text (accents etc.) can arrive after fonts.ready: measure again when they do.
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
   window.addEventListener('resize', refit);
+  // A reader changing the browser text size while the page is open fires no event: watch an invisible 10rem-wide marker (rem follows that setting).
+  if ('ResizeObserver' in window) {
+    var emProbe = document.createElement('span');
+    emProbe.setAttribute('aria-hidden', 'true');
+    emProbe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;width:10rem;height:0;overflow:hidden;top:0;left:0';
+    document.body.appendChild(emProbe);
+    new ResizeObserver(refit).observe(emProbe);
+  }
   document.addEventListener('portfolio:languagechange', fitHeadings);
 
   /* ── Header: mobile menu + compact-on-scroll (used by Classic) ── */

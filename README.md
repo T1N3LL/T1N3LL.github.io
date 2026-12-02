@@ -109,6 +109,20 @@ any language is incomplete. `node scripts/i18n.mjs extract` prints every English
 **Review status:** the German, French, Spanish and ChiShona translations were prepared with AI assistance and have not been
 reviewed by native speakers. ChiShona in particular should be checked by a fluent speaker before publication.
 
+## Larger text and narrow screens (WCAG 2.2 SC 1.4.4 and 1.4.10)
+
+The site reflows at 200 % browser text size and at 320 CSS px (the same as 400 % zoom of a 1280 px window), in all four
+designs and five languages, without sideways scrolling. `npm run test:browser` includes `tests/reflow-browser.mjs`, which
+uses Chrome's own default-font-size setting to check this.
+
+- On phones, single-column grids and flex rows never grow past the screen; long words wrap inside their container instead.
+- `assets/js/site.js` keeps heading words whole: if a heading's longest word is wider than its line (big display type, long
+  German or French words, larger text), that heading scales down just enough, never below half its designed size or three
+  quarters of the base text size. Sizes are stored in em and refit on language, viewport and text-size changes.
+- **Accepted exception:** at 200 % text on 320–390 px screens, a few very long words in Classic's and Creative's wide
+  display headings (for example "Vulnerability", "Betriebswirtschaft") do not fit even at the minimum heading size. They
+  wrap inside the word; nothing scrolls sideways or is hidden. The reflow test lists these cases instead of failing.
+
 ## Owner settings
 
 | What | Where | Notes |

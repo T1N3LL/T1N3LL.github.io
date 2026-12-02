@@ -393,6 +393,11 @@ html[data-theme="creative"] #contact .btn:not(.btn-outline) { color: #713C65; }
   .nav-contact { display: none; }
 }
 @media (max-width: 760px) {
+  /* Single-column phone layouts reflow at any text size: grid and flex children may not grow past the screen
+     (a long word or a larger browser text size wraps instead of widening the page; WCAG 1.4.4 / 1.4.10). */
+  .hero-shell > *, .about-grid > *, .about-focus > *, .contact-grid > *, .section-head > *, .project-grid > *,
+  .project-card > *, .learning-grid > *, .detail-strip-inner > * { min-width: 0; max-width: 100%; }
+  .text-link { white-space: normal; } /* may wrap on phones instead of running past the edge */
   .nav { min-height: 67px; }
   .site-header.menu-open .nav-links { border-top: 1px solid var(--line); }
   .site-header.menu-open .nav-links a { color: var(--ink); }
@@ -483,7 +488,7 @@ html[data-theme="creative"] #contact .btn:not(.btn-outline) { color: #713C65; }
   .spec-bar { padding: 8px 12px; }
   html[data-theme="modern"] .hero-shell { gap: 28px; }
   html[data-theme="modern"] .hero-spec { box-shadow: 10px 10px 0 rgba(4,17,35,.35); }
-  html[data-theme="modern"] .project-card, html[data-theme="modern"] .project-card.is-secondary { grid-template-columns: 1fr; }
+  html[data-theme="modern"] .project-card, html[data-theme="modern"] .project-card.is-secondary { grid-template-columns: minmax(0, 1fr); }
   html[data-theme="modern"] .project-card .project-art, html[data-theme="modern"] .project-card .project-body { grid-column: 1; }
   html[data-theme="modern"] .project-card.is-secondary .project-art { display: none; }
   html[data-theme="modern"] .about-focus div + div { border-left: 0; border-top: 1px solid var(--line); }
