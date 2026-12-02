@@ -925,19 +925,24 @@ h2 {
 
 @media (max-width: 768px) {
   .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  /* Single column: content wraps to the screen instead of widening it (matters at larger browser text sizes). */
+  .about-grid > *, .contact-wrapper > *, .section-head > *, .skills-grid > *, .about-stats > *, .skill-cat-header > * { min-width: 0; }
+  /* Last resort for very long words at large text sizes: wrap inside the control instead of widening the page. */
+  .btn, .form-submit, .tag { max-width: 100%; overflow-wrap: anywhere; }
   .contact-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
   .form-row { grid-template-columns: 1fr; }
-  .about-stats { grid-template-columns: 1fr 1fr; }
+  /* At most two cards per row; one per row when a card would not fit (320 px phones, or larger browser text sizes). */
+  .about-stats { grid-template-columns: repeat(auto-fit, minmax(max(9rem, calc(50% - 0.5rem)), 1fr)); }
   .academic-record dl { grid-template-columns: 1fr 1fr; }
   .nav-contact { display: none; }
   .section { padding: 5rem 6vw; }
 }
 
 @media (max-width: 480px) {
+  .btn, .form-submit { padding-inline: 1.25rem; }
   .learning-card { flex-wrap: wrap; }
   .academic-record dl { grid-template-columns: 1fr; }
   .academic-fact--wide { grid-column: auto; }
-  .about-stats { grid-template-columns: 1fr; }
   .stat-num { font-size: 1.9rem; }
   .hero-actions .btn { flex: 1 1 100%; }
   h1 { font-size: clamp(2.2rem, 11.5vw, 3rem); }

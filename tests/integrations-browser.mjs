@@ -184,7 +184,7 @@ try {
   await viewport(390, 844, true);
   await go('/projects/vulnerability-dashboard/');
   await clickAndLoad('.site-footer a[href="../../datenschutz/"]');
-  check('case study footer → Datenschutzerklärung (mobile)', (await evaluate("location.pathname + '|' + document.querySelector('h1').textContent")) === '/datenschutz/|Datenschutzerklärung');
+  check('case study footer → Datenschutzerklärung (mobile)', (await evaluate("location.pathname + '|' + document.querySelector('h1').textContent.replace(/\\u00ad/g, '')")) === '/datenschutz/|Datenschutzerklärung'); // soft hyphen allows "Datenschutz-/erklärung" on phones
   const notFound = await fetch(`${base}/no/such/page`).then((r) => r.text());
   check('404 page links to Impressum and Datenschutz', /href="\/impressum\/"/.test(notFound) && /href="\/datenschutz\/"/.test(notFound));
 } finally {

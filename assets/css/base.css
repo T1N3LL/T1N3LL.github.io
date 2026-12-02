@@ -44,6 +44,8 @@ html:not(.js) .needs-js { display: none !important; }
 
 /* Longer words in other languages (German, French, Spanish, ChiShona) wrap instead of widening the page.
    Scoped to non-English pages, so the English layouts stay exactly as approved. */
+/* Every language, last resort only (site.js first scales headings so whole words fit): wrap rather than widen the page. */
+:is(h1, h2, h3), main :is(p, li, dd, dt, figcaption, label) { overflow-wrap: break-word; }
 html:not([lang="en"]) :is(h1, h2, h3, .section-label, .stat-label, .project-meta, .case-kicker, .nav-contact, .btn) { overflow-wrap: anywhere; }
 html:not([lang="en"]) :is(h1, h2, h3, .stat-label) { hyphens: auto; }
 

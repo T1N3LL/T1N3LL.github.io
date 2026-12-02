@@ -5,6 +5,7 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { startServer } from '../../scripts/serve.mjs';
+import { decodePng, looksTiled, rowDiff } from './png.mjs';
 
 const CANDIDATES = [
   process.env.BROWSER,
@@ -58,7 +59,7 @@ export async function launch() {
   const b = {
     base, send, evaluate, listeners,
     on(fn) { listeners.push(fn); },
-    viewport: (width, height, mobile = false) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile }),
+    viewport: (width, height, mobile = false) => { b.view = { width, height, mobile }; return send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile }); },
     async go(path) {
       const loaded = new Promise((ok) => listeners.push(function l(m) {
         if (m.method === 'Page.loadEventFired') { listeners.splice(listeners.indexOf(l), 1); ok(); }
@@ -79,9 +80,34 @@ export async function launch() {
       s.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}';
       document.head.appendChild(s); return true; })()`),
     async screenshot({ fullPage = false, width, height } = {}) {
-      const h = fullPage ? await evaluate('Math.ceil(document.documentElement.scrollHeight)') : height;
-      const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: fullPage, clip: { x: 0, y: 0, width, height: h, scale: 1 } });
-      return Buffer.from(shot.data, 'base64');
+      if (!fullPage) {
+        const shot = await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: 0, width, height, scale: 1 } });
+        return Buffer.from(shot.data, 'base64');
+      }
+      // Full page: headless Chrome's captureBeyondViewport occasionally returns a tiled image (the first screen repeated).
+      // Verify every capture against a normal viewport capture further down the page, and retry if they disagree.
+      const h = await evaluate('Math.ceil(document.documentElement.scrollHeight)');
+      const vh = (b.view && b.view.height) || 900;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        if (b.view) await send('Emulation.setDeviceMetricsOverride', { width: b.view.width, height: b.view.height, deviceScaleFactor: 1, mobile: b.view.mobile });
+        await evaluate('window.scrollTo(0, 0); new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))');
+        const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: h, scale: 1 } });
+        const buf = Buffer.from(shot.data, 'base64');
+        const full = decodePng(buf);
+        let ok = full.height === h && !looksTiled(full);
+        if (ok && h > vh * 1.5) {
+          const y = Math.floor((h - vh) / 2);
+          const at = await evaluate(`window.scrollTo(0, ${y}); new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(Math.round(scrollY)))))`);
+          const ref = decodePng(Buffer.from((await send('Page.captureScreenshot', { format: 'png', clip: { x: 0, y: at, width, height: vh, scale: 1 } })).data, 'base64'));
+          await evaluate('window.scrollTo(0, 0); true');
+          // Compare a band in the middle of the screen (clear of sticky headers and fixed bottom elements).
+          const top = Math.floor(vh * 0.3), rows = Math.floor(vh * 0.3);
+          ok = rowDiff(full, at + top, ref, top, rows) < 4;
+        }
+        if (ok) return buf;
+        await sleep(300);
+      }
+      throw new Error('full-page screenshot kept coming back tiled or inconsistent after 3 attempts');
     },
     async close() {
       try { ws.close(); } catch {}

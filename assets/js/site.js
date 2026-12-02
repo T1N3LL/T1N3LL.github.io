@@ -41,6 +41,61 @@
   }
   applySectionOrder(Theme.current);
 
+  /* ── Headings never split a word: if a heading's longest word is wider than the line at the design's size (big display
+        type on narrow phones, long German/French words, larger browser text), scale that heading down just enough —
+        never below half its designed size or three quarters of the page's base text size (both follow the reader's text size).
+        Headings that already fit are left exactly as designed. ── */
+  var wordRange = document.createRange();
+  /** Rendered width of the widest unbreakable piece of text in el (a word may still break after "-" or a soft hyphen). */
+  function widestWord(el) {
+    var widest = 0, walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      var node = walker.currentNode, re = /[^\s\-\u00ad]+[\-\u00ad]?/g, m;
+      while ((m = re.exec(node.data))) {
+        wordRange.setStart(node, m.index); wordRange.setEnd(node, m.index + m[0].length);
+        var rects = wordRange.getClientRects(), w = 0;
+        for (var i = 0; i < rects.length; i++) w += rects[i].width; // a split word still adds up to its full width
+        if (w > widest) widest = w;
+      }
+    }
+    return widest;
+  }
+  /** Width a heading's lines can actually use (its own box, but never wider than its parent's content box). */
+  function lineWidth(el) {
+    var parent = el.parentElement;
+    // Skip wrappers without a box of their own (display: contents) to the nearest ancestor that sets the line width.
+    while (parent.parentElement && (!parent.clientWidth || getComputedStyle(parent).display === 'contents')) parent = parent.parentElement;
+    var ps = getComputedStyle(parent), es = getComputedStyle(el);
+    var own = el.clientWidth - parseFloat(es.paddingLeft) - parseFloat(es.paddingRight);
+    var room = parent.clientWidth - parseFloat(ps.paddingLeft) - parseFloat(ps.paddingRight) - parseFloat(es.paddingLeft) - parseFloat(es.paddingRight);
+    return Math.min(own, room);
+  }
+  function fitHeadings() {
+    // Headings, plus Classic's large stat numbers (e.g. UX/UI), which behave like display type.
+    document.querySelectorAll('main h1, main h2, main h3, main .stat-num').forEach(function (el) {
+      if (el.style.fontSize) el.style.fontSize = '';
+      if (!el.offsetParent) return;
+      var base = parseFloat(getComputedStyle(el).fontSize);
+      var floor = Math.min(base, Math.max(base * 0.5, parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.75));
+      for (var i = 0; i < 3; i++) {
+        var room = lineWidth(el), widest = widestWord(el);
+        if (room <= 0 || widest <= room + 0.5) break;
+        var size = Math.max(floor, parseFloat(getComputedStyle(el).fontSize) * (room / widest) * 0.98);
+        // Relative to the surrounding text (em), so the heading still follows the reader's browser text size.
+        el.style.fontSize = (size / parseFloat(getComputedStyle(el.parentElement).fontSize)).toFixed(4) + 'em';
+        if (size <= floor) break;
+      }
+    });
+  }
+  var fitTimer;
+  function refit() { clearTimeout(fitTimer); fitTimer = setTimeout(fitHeadings, 60); }
+  fitHeadings();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeadings);
+  // Glyphs needed only by translated text (accents etc.) can arrive after fonts.ready: measure again when they do.
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
+  window.addEventListener('resize', refit);
+  document.addEventListener('portfolio:languagechange', fitHeadings);
+
   /* ── Header: mobile menu + compact-on-scroll (used by Classic) ── */
   var header = document.querySelector('.site-header');
   var menuButton = document.querySelector('.menu-toggle');
@@ -214,6 +269,7 @@
     radios.forEach(function (r) { r.checked = r.value === Theme.current; });
     langRadios.forEach(function (r) { r.checked = I18n && r.value === I18n.current; });
     applySectionOrder(Theme.current);
+    fitHeadings(); // each design has its own type scale
   }
   function describeSource() {
     var name = LABELS[Theme.current];
