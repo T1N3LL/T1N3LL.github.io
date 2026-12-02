@@ -1,0 +1,90 @@
+/* Case-study pages (projects/*). Uses the variables each theme defines, so it works in all four designs. */
+.case-page { padding: 56px 0 96px; }
+.case-wrap { max-width: 820px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--muted); font-size: .88rem; font-weight: 600; text-decoration: none; }
+.back-link:hover { color: var(--ink); }
+.case-kicker { margin: 28px 0 12px; color: var(--accent); font: 500 .74rem/1.4 var(--mono-font); letter-spacing: .12em; text-transform: uppercase; }
+.case-wrap, .case-wrap > article { min-width: 0; }
+.case-page h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.08; margin: 0 0 20px; max-width: none; overflow-wrap: break-word; hyphens: auto; }
+.case-page :is(p, li, dd, td, th, figcaption, h2) { overflow-wrap: break-word; }
+.case-lede { margin: 0 0 32px; color: var(--muted); font-size: 1.12rem; line-height: 1.75; max-width: 680px; }
+.case-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1px; margin: 0 0 44px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--line); }
+.case-facts div { padding: 16px 18px; background: var(--paper); }
+.case-facts dt { color: var(--muted); font: 500 .72rem/1.4 var(--mono-font); letter-spacing: .1em; text-transform: uppercase; }
+.case-facts dd { margin: 6px 0 0; color: var(--ink); font-size: .92rem; font-weight: 600; }
+.case-facts a { color: inherit; }
+.case-section { padding-top: 28px; margin-top: 28px; border-top: 1px solid var(--line); }
+.case-section h2 { font-family: var(--heading-font); font-size: clamp(1.4rem, 3vw, 1.8rem); line-height: 1.25; letter-spacing: -.02em; margin: 0 0 12px; }
+.case-section p, .case-section li { color: var(--muted); font-size: .98rem; line-height: 1.8; }
+.case-section p { margin: 0 0 12px; }
+.case-section ul { margin: 0; padding-left: 1.2em; }
+.case-section li { margin-bottom: 8px; }
+.case-section li::marker { color: var(--accent); }
+.case-section code { font-family: var(--mono-font); font-size: .86em; padding: 1px 5px; border-radius: 4px; background: var(--soft); color: var(--ink); }
+.case-section strong { color: var(--ink); }
+.case-tech { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0 !important; margin: 0; }
+.case-tech li { margin: 0; padding: 5px 11px; border-radius: 6px; background: var(--soft); color: var(--ink); font-size: .8rem; font-weight: 700; }
+.case-tech li::marker { content: none; }
+.case-note { margin-top: 18px !important; font-size: .85rem !important; }
+.case-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.case-next { margin-top: 40px; color: var(--muted); font-size: .9rem; }
+.case-next a { color: var(--ink); font-weight: 700; }
+
+html[data-theme="classic"] .case-page { padding-inline: 6vw; }
+html[data-theme="classic"] .case-page h1 { font-size: clamp(2.4rem, 6vw, 4rem); animation: none; }
+html[data-theme="classic"] .case-facts { border-radius: 12px; }
+html[data-theme="classic"] .case-facts div { background: var(--surface); }
+html[data-theme="classic"] .case-section li::marker { color: var(--accent3); }
+
+@media (max-width: 500px) {
+  .case-page { padding: 32px 0 64px; }
+  .case-page h1, html[data-theme="classic"] .case-page h1 { font-size: clamp(1.9rem, 9.5vw, 2.6rem); }
+  .case-lede { font-size: 1.02rem; }
+  .case-actions .btn { flex: 1 1 100%; }
+}
+
+/* Figures: real screenshots, with space reserved by width/height to avoid layout shift */
+.case-figure { margin: 36px 0; }
+.case-figure a { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 14px 40px rgba(0,0,0,.08); }
+.case-figure img { display: block; width: 100%; height: auto; }
+.case-figure a:hover { border-color: var(--primary); }
+.case-figure figcaption { margin-top: 10px; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+.case-figure--pair { display: grid; grid-template-columns: 1fr minmax(0, 200px); gap: 16px; align-items: start; }
+.case-figure--pair figcaption { grid-column: 1 / -1; margin-top: 0; }
+
+/* Process steps */
+.case-flow { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 0 !important; margin: 0; }
+.case-flow li { counter-increment: step; margin: 0; padding: 16px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); font-size: .86rem !important; line-height: 1.55 !important; }
+.case-flow li::before { content: counter(step, decimal-leading-zero); display: block; color: var(--accent); font: 500 .72rem var(--mono-font); margin-bottom: 6px; }
+.case-flow strong { display: block; margin-bottom: 4px; font-size: .95rem; }
+.case-flow span { color: var(--muted); }
+
+/* Code excerpt and comparison table */
+.case-code { margin: 16px 0 0; padding: 18px 20px; overflow-x: auto; border-radius: 10px; background: #0F1B2B; color: #DCE6F2; font: .8rem/1.65 var(--mono-font); }
+.case-code code { background: none; padding: 0; color: inherit; font: inherit; }
+.case-table-wrap { margin: 8px 0 16px; }
+.case-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.case-table th, .case-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
+.case-table thead th { color: var(--ink); font: 500 .72rem var(--mono-font); letter-spacing: .08em; text-transform: uppercase; }
+.case-table tbody th { color: var(--ink); white-space: nowrap; }
+.case-table .is-chosen { background: var(--soft); }
+.case-table .is-chosen th, .case-table .is-chosen td { color: var(--ink); }
+
+@media (max-width: 760px) {
+  .case-flow { grid-template-columns: 1fr; }
+  /* Comparison table → one card per option, no sideways scrolling */
+  .case-table, .case-table tbody, .case-table tr, .case-table th, .case-table td { display: block; width: 100%; }
+  .case-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .case-table tr { margin-bottom: 12px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .case-table tbody th { white-space: normal; background: var(--soft); }
+  .case-table th, .case-table td { border-bottom: 0; padding: 10px 14px; }
+  .case-table td::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--muted); font: 500 .72rem var(--mono-font); letter-spacing: .08em; text-transform: uppercase; }
+  .case-table .is-chosen { border-color: var(--primary); }
+  .case-figure--pair { grid-template-columns: 1fr; }
+  .case-figure--pair a + a { max-width: 240px; }
+}
+
+/* Owner-written sections (My role / What I learned) — visually marked as first-person content */
+.case-owner { border-left: 3px solid var(--accent); padding-left: 20px; border-top: 0; margin-top: 36px; }
+.case-owner + .case-owner { margin-top: 20px; }
+.case-owner-tag { margin: 0 0 6px !important; color: var(--accent) !important; font: 500 .72rem/1.4 var(--mono-font) !important; letter-spacing: .1em; text-transform: uppercase; }

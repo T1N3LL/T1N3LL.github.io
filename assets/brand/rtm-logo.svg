@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 40" width="188" height="80" role="img" aria-labelledby="rtm-title">
+  <title id="rtm-title">RTM — Rinell Masango</title>
+  <!-- R: stem + bowl (navy), leg (red accent) -->
+  <path fill="#12345B" fill-rule="evenodd" d="M0 4h15a10 10 0 0 1 0 20H6v12H0zM6 10v8h9a4 4 0 0 0 0-8z"/>
+  <path fill="#C7373D" d="M12 24h7l8 12h-7z"/>
+  <!-- T -->
+  <path fill="#12345B" d="M32 4h24v6H47v26h-6V10h-9z"/>
+  <!-- M -->
+  <path fill="#12345B" d="M62 4h7.5L78 19l8.5-15H94v32h-6V15.5L81 27h-6l-7-11.5V36h-6z"/>
+</svg>
