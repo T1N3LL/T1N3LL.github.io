@@ -99,8 +99,8 @@ try {
     await go(`/impressum/?lang=${lang}`);
     const r = await evaluate("({ html: document.documentElement.lang, article: document.querySelector('article').lang, h1: document.querySelector('h1').textContent, note: getComputedStyle(document.querySelector('.legal-lang-note')).display, todo: document.querySelectorAll('[data-legal-todo]').length, footer: [...document.querySelectorAll('.footer-links a[lang=\"de\"]')].map(a => a.textContent).join('|') })");
     const noteOk = lang === 'de' ? r.note === 'none' : r.note !== 'none';
-    check(`${lang}: Impressum keeps the German legal text (article lang="de", address placeholder intact), note ${lang === 'de' ? 'hidden' : 'shown'}, footer legal links marked German`,
-      r.html === lang && r.article === 'de' && r.h1 === 'Impressum' && noteOk && r.todo === 2 && r.footer === 'Impressum|Datenschutz', JSON.stringify(r));
+    check(`${lang}: Impressum keeps the German legal text (article lang="de", no draft markers), note ${lang === 'de' ? 'hidden' : 'shown'}, footer legal links marked German`,
+      r.html === lang && r.article === 'de' && r.h1 === 'Impressum' && noteOk && r.todo === 0 && r.footer === 'Impressum|Datenschutz', JSON.stringify(r));
   }
   await go('/datenschutz/?lang=es');
   const ds = await evaluate("({ box: document.querySelector('[data-analytics-settings]').textContent.trim(), h2: document.querySelector('article h2').textContent })");

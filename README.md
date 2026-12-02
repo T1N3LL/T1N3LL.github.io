@@ -129,7 +129,7 @@ uses Chrome's own default-font-size setting to check this.
 |------|-------|-------|
 | XING profile | `xingUrl` in `assets/js/site-config.js` | Paste the full `https://www.xing.com/profile/…` URL. While it is empty, **no XING link is shown anywhere**. |
 | CV download | put the PDF at `assets/cv/Rinell-Masango-CV.pdf` | "Download CV" appears automatically in every design once the file is deployed: hero and contact section, every page footer, and the mobile menu. The site checks the file really exists and is a PDF; until then nothing is shown. **The file is public** once pushed; see `assets/cv/README.md`. |
-| Legal pages | `impressum/index.html`, `datenschutz/index.html`, then `legalPagesComplete` in `site-config.js` | Drafts. Fill in every yellow-marked detail, then set `legalPagesComplete: true`. See "Legal pages" below. |
+| Legal pages | `impressum/index.html`, `datenschutz/index.html`, then `legalPagesComplete` in `site-config.js` | Published without a postal address (owner's decision), so **not complete**: `legalPagesComplete` stays `false`. See "Legal pages" below. |
 | Visitor statistics | `analytics` in `site-config.js` | Off. See "Visitor statistics" below. |
 | LinkedIn / GitHub / email | in the HTML of each page | `npm test` checks that they all match the confirmed URLs. |
 
@@ -180,11 +180,13 @@ Keep `requireConsent: true` unless you have confirmed that a consent prompt is n
 
 ## Legal pages (Impressum, Datenschutzerklärung)
 
-`/impressum/` and `/datenschutz/` are linked from every page footer. They are **drafts**: every detail I could not know or verify is marked in yellow (`ANGABE ERFORDERLICH` = you must supply it, `BITTE PRÜFEN` = you must confirm it). Both pages are `noindex`, so search engines do not list them.
+`/impressum/` and `/datenschutz/` are linked from every page footer. Both pages are `noindex`, so search engines do not list them.
 
-They are kept short and describe only what this site actually does: GitHub Pages hosting and access logs, email contact (Gmail), the design choice in local storage, no third-party resources, plain profile links, and no visitor statistics (switched off for the first release). The Impressum follows § 18 Abs. 1 MStV. Only the postal address is still missing. They are not legal advice. Have them checked before publishing.
+They are kept short and describe only what this site actually does: GitHub Pages hosting and access logs, email contact (Gmail), the design choice in local storage, no third-party resources, plain profile links, and no visitor statistics (switched off for the first release). They are not legal advice.
 
-When every marker is resolved, set `legalPagesComplete: true` in `site-config.js`. `npm test` fails if that flag is true while markers remain.
+**Known gap (deliberate release exception, 2 December 2026):** the owner decided not to publish a residential address. The Impressum therefore gives only the name and an email address, and **does not meet** the address requirement of § 18 Abs. 1 MStV (a postal address at which legal documents can be served). The visible draft notes were removed for publication. `legalPagesComplete` stays `false`, so `npm run check:release` keeps reporting this as a blocker and visitor statistics cannot be switched on.
+
+To close the gap: add a postal address that may be published to the Impressum, have both pages checked, then set `legalPagesComplete: true`. A yellow `<mark class="legal-todo" data-legal-todo>` marks any detail still to supply; `npm test` fails if the flag is true while such a marker remains.
 
 ## Academic figures
 
