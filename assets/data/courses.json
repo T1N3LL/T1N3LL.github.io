@@ -1,0 +1,60 @@
+{
+  "_help": [
+    "The public file for courses. Step-by-step guide: MAINTENANCE.md. This file is PUBLIC: never type a grade number here.",
+    "To change an existing result (e.g. after a retake), edit its entry. Never add a second entry with the same code.",
+    "To add a NEW result, add an entry at the end of \"courses\" WITHOUT \"baseline\". Its credits are then added to the total as 'added since'.",
+    "grade: \"graded\" (the number stays private: record it with npm run grades -- set <code> <grade>), or \"pass\" for modules passed without a grade. Only npm run grades writes numbers here, for the five strongest results.",
+    "type: \"compulsory\" or \"additional\". semester: as on the transcript, e.g. \"Winter26/27\" or \"Summer27\".",
+    "category: one of the ids in \"categories\" (the six homepage topics, \"languages\" or \"career\").",
+    "official: the figures of your latest official transcript. \"baseline\": true marks exactly the entries that transcript contains.",
+    "When a new transcript arrives: update every number in \"official\", then add \"baseline\": true to the entries it now includes."
+  ],
+  "official": {
+    "date": "2026-11-23",
+    "average": 2.0,
+    "ects": 123,
+    "entries": 26,
+    "compulsory": 21,
+    "graded": 22,
+    "passOnly": 4,
+    "source": "Transcript of Records, TH Aschaffenburg (kept private, never published)"
+  },
+  "categories": [
+    { "id": "programming-data-structures", "name": "Programming & Data Structures" },
+    { "id": "software-engineering-architecture", "name": "Software Engineering & Architecture" },
+    { "id": "web-design-multimedia", "name": "Web, Design & Multimedia" },
+    { "id": "systems-hardware", "name": "Systems & Hardware" },
+    { "id": "data-theory", "name": "Data & Theory" },
+    { "id": "tools-business", "name": "Tools & Business" },
+    { "id": "languages", "name": "Languages", "showInLearning": false },
+    { "id": "career", "name": "Career preparation", "showInLearning": false }
+  ],
+  "courses": [
+    { "code": "7122001", "name": "Mathematics I", "type": "compulsory", "category": "data-theory", "semester": "Winter24/25", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122003", "name": "Mathematics II", "type": "compulsory", "category": "data-theory", "semester": "Summer25", "status": "passed", "grade": 1.0, "ects": 5, "baseline": true },
+    { "code": "7122005", "name": "Foundations of Programming Technologies", "focus": "Java", "type": "compulsory", "category": "programming-data-structures", "semester": "Winter24/25", "status": "passed", "grade": 1.0, "ects": 6, "baseline": true },
+    { "code": "7122007", "name": "Object-oriented Concepts", "type": "compulsory", "category": "programming-data-structures", "semester": "Summer25", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122009", "name": "Data Structures and Algorithms", "type": "compulsory", "category": "programming-data-structures", "semester": "Winter25/26", "status": "passed", "grade": 1.3, "ects": 5, "baseline": true },
+    { "code": "7122011", "name": "Project Management", "type": "compulsory", "category": "tools-business", "semester": "Winter24/25", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122012", "name": "Foundations of IT-Hardware", "focus": "Raspberry Pi", "type": "compulsory", "category": "systems-hardware", "semester": "Winter24/25", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122015", "name": "Multimedia Technology", "focus": "CSS, HTML", "type": "compulsory", "category": "web-design-multimedia", "semester": "Winter24/25", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122017", "name": "Theoretical Computer Science", "type": "compulsory", "category": "data-theory", "semester": "Summer25", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122019", "name": "Foundations of Software Engineering", "focus": "Godot", "type": "compulsory", "category": "tools-business", "semester": "Summer25", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122021", "name": "Databases", "focus": "SQL", "type": "compulsory", "category": "data-theory", "semester": "Summer25", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122023", "name": "Requirements Engineering and Usability", "type": "compulsory", "category": "software-engineering-architecture", "semester": "Winter25/26", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122025", "name": "Collaboration, Quality and Test", "type": "compulsory", "category": "tools-business", "semester": "Winter25/26", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122027", "name": "Operating Systems and Networks", "type": "compulsory", "category": "systems-hardware", "semester": "Winter25/26", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122029", "name": "Data Science: Foundation of AI", "focus": "Python", "type": "compulsory", "category": "data-theory", "semester": "Winter25/26", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122031", "name": "Agile Development Methodologies", "type": "compulsory", "category": "software-engineering-architecture", "semester": "Summer26", "status": "passed", "grade": 1.3, "ects": 6, "baseline": true },
+    { "code": "7122035", "name": "Human Computer Interaction", "type": "compulsory", "category": "web-design-multimedia", "semester": "Summer26", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122040", "name": "IT Security", "type": "compulsory", "category": "systems-hardware", "semester": "Summer26", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122043", "name": "Software Architecture and Design Patterns", "type": "compulsory", "category": "software-engineering-architecture", "semester": "Summer26", "status": "passed", "grade": 1.3, "ects": 5, "baseline": true },
+    { "code": "7122045", "name": "Parallel and Distributed Systems", "type": "compulsory", "category": "systems-hardware", "semester": "Summer26", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122052", "name": "Business Administration", "focus": "Fiori Launchpad", "type": "compulsory", "category": "tools-business", "semester": "Winter25/26", "status": "passed", "grade": "graded", "ects": 5, "baseline": true },
+    { "code": "7122111", "name": "German as foreign language A2.1", "type": "additional", "category": "languages", "semester": "Winter24/25", "status": "passed", "grade": "pass", "ects": 4, "accredited": true, "baseline": true },
+    { "code": "7122113", "name": "German as foreign language A2.2", "type": "additional", "category": "languages", "semester": "Winter24/25", "status": "passed", "grade": "pass", "ects": 4, "accredited": true, "baseline": true },
+    { "code": "7122115", "name": "Introduction to the German labour market", "type": "additional", "category": "career", "semester": "Summer26", "status": "passed", "grade": "pass", "ects": 1, "baseline": true },
+    { "code": "7122121", "name": "German as foreign language B1", "type": "additional", "category": "languages", "semester": "Summer26", "status": "passed", "grade": "graded", "ects": 4, "baseline": true },
+    { "code": "9851113", "name": "Professional Readiness in Practice", "type": "additional", "category": "career", "semester": "Summer26", "status": "passed", "grade": "pass", "ects": 3, "baseline": true }
+  ]
+}

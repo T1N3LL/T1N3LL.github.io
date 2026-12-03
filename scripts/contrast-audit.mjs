@@ -40,7 +40,7 @@ const AUDIT = `(() => {
   return out;
 })()`;
 
-const b = await launch();
+const b = await launch({ github: 'fixture' });
 let failures = 0;
 try {
   for (const t of THEMES) {

@@ -120,6 +120,11 @@
     var dict = api.current === 'en' ? null : strings[api.current];
     return format(dict && has.call(dict, key) ? dict[key] : english, vars);
   };
+  /** Does the current language have its own text for key? (English always uses the page's own text.) */
+  api.has = function (key) {
+    var dict = api.current === 'en' ? null : strings[api.current];
+    return !!dict && has.call(dict, key);
+  };
   api.name = function (lang) { return NAMES[lang] || lang; };
   api.apply = function (scope) { apply(api.current, scope); };
   api.defaultLanguage = defaultLanguage;

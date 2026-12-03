@@ -39,10 +39,17 @@ else add('OK', 'XING link configured');
 // ── Content that needs the owner's confirmation ──
 const home = read('index.html');
 if (/15\+<\/span><span class="stat-label">Core Courses Completed/.test(home)) add('DECIDE', 'Classic About: "15+ Core Courses Completed" — confirm the number (original wording from the first version of the site)');
-const asof = home.match(/data-academic-asof="(\d{4})-(\d{2})"/);
-if (asof) {
-  const months = (new Date().getFullYear() - +asof[1]) * 12 + (new Date().getMonth() + 1 - +asof[2]);
-  add(months > 6 ? 'DECIDE' : 'INFO', `Academic figures (ECTS, average, Classic "ECTS Earned") are dated ${asof[1]}-${asof[2]}${months > 6 ? ' — more than 6 months old, refresh them from your latest transcript' : ' — refresh after each semester'}`);
+// Academic data: one file, validated like on GitHub (npm run check:data).
+{
+  const { checkCourses } = await import('./check-data.mjs');
+  const v = checkCourses(read('assets/data/courses.json'));
+  if (v.errors.length) add('BLOCKER', `assets/data/courses.json has ${v.errors.length} problem(s) — run npm run check:data. First: ${v.errors[0]}`);
+  else add('OK', `assets/data/courses.json valid (${v.courses.length} courses)`);
+  const date = v.official && v.official.date && v.official.date.match(/^(\d{4})-(\d{2})/);
+  if (date) {
+    const months = (new Date().getFullYear() - +date[1]) * 12 + (new Date().getMonth() + 1 - +date[2]);
+    add(months > 6 ? 'DECIDE' : 'INFO', `Official academic figures (average, ECTS) in courses.json are dated ${date[1]}-${date[2]}${months > 6 ? ' — more than 6 months old, refresh "official" from your latest transcript' : ' — refresh "official" after each new transcript'}`);
+  }
 }
 const badges = (home.match(/badge-done" data-for="classic">completed/g) || []).length;
 // Owner confirmed (transcript of 23 Nov 2026): all 21 compulsory modules passed. Re-check if a course group gains a module not yet taken.
