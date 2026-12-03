@@ -77,6 +77,8 @@
     document.querySelectorAll('main h1, main h2, main h3, main .stat-num, main .about-lead').forEach(function (el) {
       if (el.style.fontSize) el.style.fontSize = '';
       if (!el.offsetParent) return;
+      // Content not currently shown (e.g. inside a closed "View all courses") cannot be measured; it is fitted when opened.
+      if (el.checkVisibility && !el.checkVisibility()) return;
       var base = parseFloat(getComputedStyle(el).fontSize);
       var floor = Math.min(base, Math.max(base * 0.5, parseFloat(getComputedStyle(document.documentElement).fontSize) * 0.75));
       for (var i = 0; i < 3; i++) {
@@ -105,6 +107,8 @@
     new ResizeObserver(refit).observe(emProbe);
   }
   document.addEventListener('portfolio:languagechange', fitHeadings);
+  // Content drawn from data files (courses, GitHub repositories) arrives after the first measurement.
+  document.addEventListener('portfolio:contentchange', refit);
 
   /* ── Header: mobile menu + compact-on-scroll (used by Classic) ── */
   var header = document.querySelector('.site-header');

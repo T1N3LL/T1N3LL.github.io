@@ -1,0 +1,277 @@
+{
+  "_note": "Test fixture: the public repository list of T1N3LL as returned by the GitHub API on 2026-12-03. Used only by tests (answers the API in tests/data-browser.mjs).",
+  "repositories": [
+    {
+      "name": "T1N3LL.github.io",
+      "description": null,
+      "language": "JavaScript",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-02T18:47:12Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 896,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "vulnerability-dashboard",
+      "description": null,
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-07-02T09:27:04Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 1752,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "todo-list-pipeline",
+      "description": null,
+      "language": "Java",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-06-27T21:10:37Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 47881,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "juiceshop-pipeline",
+      "description": null,
+      "language": "TypeScript",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-06-27T21:04:35Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 47705,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "Tic-tac-toe",
+      "description": "A web based tic tac toe game",
+      "language": "TypeScript",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-05-19T10:50:01Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 22352,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "juice-shop",
+      "description": "OWASP Juice Shop: Probably the most modern and sophisticated insecure web application",
+      "language": null,
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2026-04-29T09:24:34Z",
+      "fork": true,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 283163,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "CLI-password-generator",
+      "description": "A modular, Java-based CLI tool for generating cryptographically secure passwords. Implements Separation of Concerns (SoC) and file persistence.",
+      "language": "Java",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2025-12-22T15:06:40Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 4,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "Daily_Quotes",
+      "description": "A simple Python command-line tool that prints a random motivational quote each time it runs.",
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2025-12-01T12:57:11Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 2,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "Droid-system",
+      "description": "A project showing how two robots perform tasks and the negative effects called when a task is done i.e the battery level reduces etc ",
+      "language": "Java",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2025-11-25T16:56:27Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 2,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "SavingsAccount",
+      "description": "An overview of how to use different method and creating instances of a class in order to simulate a simple real world process of banking.",
+      "language": "Java",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2025-11-17T13:08:59Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 2,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "DesertPlaylist",
+      "description": "Desert Playlist Suppose you’re heading to a desert, cut off from the world, for the next few days. Luckily, you can bring a playlist of your favorite music. You will build Playlist.java, to store the best possible music playlist using Java Arrays and ArrayList.",
+      "language": "Java",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2025-11-12T11:15:31Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 2,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "Continents",
+      "description": "Learning how the switch-case statement ",
+      "language": "Java",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2025-11-12T10:38:12Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 1,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "Madlips_Story",
+      "description": "A small project about a short story",
+      "language": "Java",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2025-10-30T08:10:07Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 3,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "LIbrarySystem-inheritance-polymorphism",
+      "description": "Library system which teaches the fundamentals of inheritance and polymorphism via the console",
+      "language": "Java",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2025-10-17T09:17:12Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 3,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "Cloning",
+      "description": "The difference between a copy constructor and a clone",
+      "language": "Java",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2025-10-09T11:37:17Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 1,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    },
+    {
+      "name": "BubbleSort",
+      "description": "This will teach you how bubble sort works in Java , illustrating the amount of loops you need. You are also provided with test data (numbers) stored in an array list and a sample output using method references",
+      "language": "Java",
+      "topics": [],
+      "stargazers_count": 0,
+      "pushed_at": "2025-10-07T12:08:48Z",
+      "fork": false,
+      "archived": false,
+      "disabled": false,
+      "private": false,
+      "visibility": "public",
+      "size": 1,
+      "owner": {
+        "login": "T1N3LL"
+      }
+    }
+  ]
+}

@@ -53,7 +53,7 @@ const results = [];
 const check = (name, ok, detail = '') => { results.push(ok); console.log(`${ok ? '✔' : '✖'} ${name}${!ok && detail ? `\n    ${detail}` : ''}`); };
 
 let b;
-try { b = await launch(); } catch (e) { if (e.code === 'NO_BROWSER') { console.log(e.message + ' Skipping.'); process.exit(2); } throw e; }
+try { b = await launch({ github: 'fixture' }); } catch (e) { if (e.code === 'NO_BROWSER') { console.log(e.message + ' Skipping.'); process.exit(2); } throw e; }
 try {
   // ── 1. Content bounds on every page, theme and width ──
   for (const [w, h] of SIZES) {

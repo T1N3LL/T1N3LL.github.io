@@ -39,6 +39,25 @@ window.SITE_CONFIG = {
   cvFileName: 'Rinell-Masango-CV.pdf',
 
   /*
+   * "MORE FROM GITHUB" (home page, below the four case studies) — see MAINTENANCE.md
+   * New public repositories appear automatically; nothing here needs changing for that.
+   *   user           your GitHub account
+   *   show           how many repositories to show (3 or 4 suits the layout)
+   *   poolSize       how many of the best-ranked repositories take turns, week by week
+   *   hideTopic      add this topic to a repository on GitHub to keep it off the site
+   *   featuredRepos  repositories that already have a case study (never repeated below them)
+   *   enabled        false removes the section's live list (only the GitHub link remains)
+   */
+  github: {
+    user: 'T1N3LL',
+    show: 4,
+    poolSize: 8,
+    hideTopic: 'portfolio-hide',
+    featuredRepos: ['vulnerability-dashboard', 'Tic-tac-toe', 'LIbrarySystem-inheritance-polymorphism', 'T1N3LL.github.io'],
+    enabled: true
+  },
+
+  /*
    * LEGAL PAGES
    * Set to true only once /impressum/ and /datenschutz/ contain your real, final details
    * (no "ANGABE ERFORDERLICH" markers left). Analytics cannot run while this is false.

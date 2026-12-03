@@ -5,9 +5,11 @@
   "scripts": {
     "start": "node scripts/serve.mjs 8000",
     "test": "node --test \"tests/*.test.js\"",
-    "test:browser": "node tests/browser-smoke.mjs && node tests/integrations-browser.mjs && node tests/i18n-browser.mjs && node tests/reflow-browser.mjs && node tests/layout-regression.mjs",
+    "test:browser": "node tests/browser-smoke.mjs && node tests/integrations-browser.mjs && node tests/i18n-browser.mjs && node tests/data-browser.mjs && node tests/reflow-browser.mjs && node tests/layout-regression.mjs",
     "i18n:check": "node scripts/i18n.mjs check",
     "i18n:mark": "node scripts/i18n.mjs mark",
+    "check:data": "node scripts/check-data.mjs",
+    "grades": "node scripts/grades.mjs",
     "screenshots": "node scripts/screenshots.mjs",
     "audit:contrast": "node scripts/contrast-audit.mjs",
     "render:icons": "node scripts/render-icons.mjs",

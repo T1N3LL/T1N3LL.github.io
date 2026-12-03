@@ -1,0 +1,35 @@
+# Checks changes before and after they reach the published branch.
+#   - every pull request (the recommended way to edit: see MAINTENANCE.md), and
+#   - every push to main (also catches edits committed directly to main).
+# A red ✗ means something needs fixing: open the failed step to read the exact message,
+# e.g. 'course #27 ("Software Testing") → grade: 1.5 is not a passing German grade'.
+# This only CHECKS. It does not publish and it cannot stop a direct commit to main from being published:
+# GitHub Pages deploys main separately ("pages build and deployment"). See MAINTENANCE.md for the safe workflow
+# and for optional branch protection that makes this check required before merging.
+name: Check site data and tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check courses.json and the GitHub showcase settings
+        run: npm run check:data
+      - name: Check translations
+        run: npm run i18n:check
+      - name: Unit tests
+        run: npm test

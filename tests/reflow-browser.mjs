@@ -47,7 +47,7 @@ const INSPECT = String.raw`(() => {
 })()`;
 
 let b;
-try { b = await launch(); } catch (e) { if (e.code === 'NO_BROWSER') { console.log(e.message + ' Skipping.'); process.exit(2); } throw e; }
+try { b = await launch({ github: 'fixture' }); } catch (e) { if (e.code === 'NO_BROWSER') { console.log(e.message + ' Skipping.'); process.exit(2); } throw e; }
 const ready = async (lang) => {
   for (let i = 0; i < 40; i++) {
     if (await b.evaluate(`document.documentElement.lang === '${lang}' && !document.documentElement.classList.contains('i18n-pending') && document.fonts.status === 'loaded'`)) break;

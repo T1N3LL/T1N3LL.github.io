@@ -1,7 +1,7 @@
 // Minimal headless Chrome/Edge driver over the DevTools protocol (no npm dependencies).
 // Shared by tests/browser-smoke.mjs and scripts/screenshots.mjs.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { startServer } from '../../scripts/serve.mjs';
@@ -17,7 +17,13 @@ const CANDIDATES = [
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export async function launch() {
+/**
+ * options.github: how requests to GitHub's API are handled (the real API is never called by tests).
+ *   'block'   (default) the request fails → "More from GitHub" shows its note and profile link
+ *   'fixture' answered with tests/fixtures/github-repos.json → four real-looking cards, for layout/contrast checks
+ *             (uses the Fetch domain: not for scripts that call Fetch.enable themselves)
+ */
+export async function launch({ github = 'block' } = {}) {
   const browserPath = CANDIDATES.find((p) => existsSync(p));
   if (!browserPath) throw Object.assign(new Error('No Chrome/Edge found — set BROWSER=/path/to/browser.'), { code: 'NO_BROWSER' });
 
@@ -55,6 +61,20 @@ export async function launch() {
     return r.result.value;
   };
   await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
+  // Tests never call the real GitHub API (repeatable results, no rate limit). tests/data-browser.mjs lifts the block
+  // and answers each scenario itself.
+  await send('Network.enable');
+  if (github === 'fixture') {
+    const fixture = Buffer.from(JSON.stringify(JSON.parse(readFileSync(new URL('../fixtures/github-repos.json', import.meta.url), 'utf8')).repositories)).toString('base64');
+    await send('Fetch.enable', { patterns: [{ urlPattern: '*api.github.com*' }] });
+    listeners.push((m) => {
+      if (m.method !== 'Fetch.requestPaused') return;
+      send('Fetch.fulfillRequest', { requestId: m.params.requestId, responseCode: 200, body: fixture,
+        responseHeaders: [{ name: 'Content-Type', value: 'application/json' }, { name: 'Access-Control-Allow-Origin', value: '*' }] });
+    });
+  } else {
+    await send('Network.setBlockedURLs', { urls: ['*api.github.com*'] });
+  }
 
   const b = {
     base, send, evaluate, listeners,
@@ -76,6 +96,16 @@ export async function launch() {
     settle: () => evaluate(`(async () => {
       await Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.decode().catch(() => {}); }));
       document.querySelectorAll('.reveal').forEach(e => e.classList.add('visible'));
+      // Content drawn from data files: wait for the courses, and bring "More from GitHub" into view so it loads too.
+      const wait = async (done) => { for (let i = 0; i < 60 && !done(); i++) await new Promise(r => setTimeout(r, 100)); };
+      if (window.PortfolioAcademic) await wait(() => window.PortfolioAcademic.status !== 'loading');
+      const gh = document.querySelector('[data-github-projects]');
+      if (gh && window.PortfolioGitHub) {
+        gh.scrollIntoView({ block: 'center', behavior: 'instant' });
+        await wait(() => !/^(waiting|loading)$/.test(window.PortfolioGitHub.status));
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        await new Promise(r => setTimeout(r, 120));
+      }
       const s = document.createElement('style'); s.dataset.settle = '';
       s.textContent = '*,*::before,*::after{animation:none!important;transition:none!important}';
       document.head.appendChild(s); return true; })()`),

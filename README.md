@@ -3,6 +3,8 @@
 Personal portfolio, published at **https://t1n3ll.github.io/** with GitHub Pages (from the `main` branch, root folder).
 Plain HTML, CSS and JavaScript: no framework, no build step, no runtime dependencies.
 
+**Routine updates (grades, projects, CV, settings) are explained step by step in [MAINTENANCE.md](MAINTENANCE.md).** This README covers the technical details.
+
 The same content can be viewed in **four designs**:
 
 | Key          | Design                                                                 |
@@ -45,12 +47,18 @@ npm run test:browser   # real headless Chrome/Edge:
                        #  • integrations: no third-party requests by default, CV present/missing in every
                        #    theme on desktop + mobile, XING set/empty/invalid, analytics consent flow,
                        #    opt-out signals, legal-page navigation
+                       #  • data: courses.json and "More from GitHub" in every design × language, 200% text,
+                       #    a new grade, invalid data, broken JSON, GitHub rate limit / offline / empty / unsafe text
 npm run audit:contrast   # WCAG AA text-contrast check of every theme (home, case studies, legal pages)
+npm run check:data       # check assets/data/courses.json (incl. the official baseline) and the GitHub showcase settings
+npm run grades -- set <code> <grade>   # record a grade privately and publish only the new top five (MAINTENANCE.md)
 npm run check:release    # what still blocks publishing (legal details, decisions only you can make, secrets)
 npm run stats            # your private visitor report for the last 7 days (needs a GoatCounter API key — see below)
 npm run screenshots      # review package: every theme at 1440 / 390 / 320 px → qa-screenshots/index.html
 npm run render:icons     # re-render the PNG favicons after changing assets/brand/rtm-icon.svg
 ```
+
+Browser tests never call the real GitHub API: `tests/lib/browser.mjs` blocks it by default, `launch({ github: 'fixture' })` (layout, reflow, contrast) answers it with `tests/fixtures/github-repos.json`, and `tests/data-browser.mjs` answers each scenario itself. On GitHub, `.github/workflows/check.yml` runs `check:data`, `i18n:check` and `npm test` on every pull request and every push to `main`. It only checks: it never publishes, and it cannot stop a direct commit to `main` from being deployed. MAINTENANCE.md describes the pull-request workflow and optional branch protection that makes the check (job `check`) required.
 
 `test:browser` looks for Edge or Chrome in the usual places. Set `BROWSER=/path/to/chrome` if it cannot find one.
 
@@ -130,6 +138,8 @@ uses Chrome's own default-font-size setting to check this.
 | XING profile | `xingUrl` in `assets/js/site-config.js` | Paste the full `https://www.xing.com/profile/…` URL. While it is empty, **no XING link is shown anywhere**. |
 | CV download | put the PDF at `assets/cv/Rinell-Masango-CV.pdf` | "Download CV" appears automatically in every design once the file is deployed: hero and contact section, every page footer, and the mobile menu. The site checks the file really exists and is a PDF; until then nothing is shown. **The file is public** once pushed; see `assets/cv/README.md`. |
 | Legal pages | `impressum/index.html`, `datenschutz/index.html`, then `legalPagesComplete` in `site-config.js` | Published without a postal address (owner's decision), so **not complete**: `legalPagesComplete` stays `false`. See "Legal pages" below. |
+| Courses and grades | `assets/data/courses.json` | The single source for the Learning cards, strongest results, credits and dates. See "Academic figures" below and MAINTENANCE.md. |
+| More from GitHub | `github` in `site-config.js` | Number of cards, pool size, opt-out topic (`portfolio-hide`), case-study repositories. |
 | Visitor statistics | `analytics` in `site-config.js` | Off. See "Visitor statistics" below. |
 | LinkedIn / GitHub / email | in the HTML of each page | `npm test` checks that they all match the confirmed URLs. |
 
@@ -143,7 +153,7 @@ The site is prepared for [GoatCounter](https://www.goatcounter.com), a privacy-f
 
 ### Setting it up
 
-1. Finish the legal pages first (see below), then replace section 6 "Besucherstatistik" of `datenschutz/index.html` with the GoatCounter text below and fill in the retention period. `npm run check:release` blocks while statistics are enabled but the privacy page does not mention GoatCounter.
+1. Finish the legal pages first (see below), then replace section 7 "Besucherstatistik" of `datenschutz/index.html` with the GoatCounter text below and fill in the retention period. `npm run check:release` blocks while statistics are enabled but the privacy page does not mention GoatCounter.
 2. Create an account at <https://www.goatcounter.com/signup>. You choose a **site code** there, e.g. `rinell` → your dashboard is `https://rinell.goatcounter.com`. GoatCounter asks for an email address. Their terms say the hosted service is free for reasonable personal use.
 3. In the GoatCounter settings, check how your dashboard can be viewed and keep it private. Leave **"Allow adding visitor counts on your website"** off (it is off by default).
 4. In `assets/js/site-config.js`, set:
@@ -157,7 +167,7 @@ The site is prepared for [GoatCounter](https://www.goatcounter.com), a privacy-f
 Privacy-page text to use when you switch statistics on (keep the `data-analytics-settings` element, which shows each visitor's choice and lets them change it):
 
 ```html
-<h2>6. Besucherstatistik mit GoatCounter (nur mit Ihrer Einwilligung)</h2>
+<h2>7. Besucherstatistik mit GoatCounter (nur mit Ihrer Einwilligung)</h2>
 <p>Wenn Sie zustimmen, erfasse ich mit GoatCounter eine anonyme Besucherstatistik. Anbieter ist GoatCounter.com, betrieben von Martin Tournoij, Irland; die Daten werden laut Anbieter auf Servern der Hetzner Online GmbH in Finnland und Deutschland gespeichert. Das Zählskript wird erst nach Ihrer Einwilligung geladen.</p>
 <p>Erfasst werden die aufgerufene Seite, die verweisende Seite, Browser, Betriebssystem, Bildschirmbreite, Sprache und das aus der IP-Adresse abgeleitete Land sowie Klicks auf den Lebenslauf, Profil- und Projektlinks und E-Mail-Links. GoatCounter setzt keine Cookies und speichert weder IP-Adresse noch vollständige Browserkennung; zur Erkennung wiederholter Aufrufe wird höchstens 8 Stunden eine Sitzungskennung im Arbeitsspeicher gehalten. Ich sehe nur zusammengefasste Zahlen.</p>
 <p>Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die Sie jederzeit mit Wirkung für die Zukunft widerrufen können. Bei „Do Not Track“ oder „Global Privacy Control“ wird nichts erfasst. Speicherdauer: [festlegen].</p>
@@ -190,7 +200,19 @@ To close the gap: add a postal address that may be published to the Impressum, h
 
 ## Academic figures
 
-The "Always learning" / "What I've learned" section shows an academic record (programme, ECTS, current average, strongest modules), and Classic's About cards show the ECTS count. These numbers change every semester. They are dated by `data-academic-asof="YYYY-MM"` on `.academic-record` in `index.html` and by the visible "as of …" line. When you update them from a new transcript, change both. `npm run check:release` reminds you once they are more than 6 months old.
+All academic content comes from **`assets/data/courses.json`**, read by `assets/js/academic.js` (the same code validates the file in Node for `npm run check:data`, the unit tests and the GitHub check):
+
+- **Topic cards (Learning):** the six established categories with their passed modules (`"showInLearning": false` keeps the `languages` and `career` categories out of the cards). Category names use the language files when the category id is a translation key, otherwise English marked `lang="en"`.
+- **Strongest results:** the five best German grades of all passed, graded entries (including graded language courses), best first. The ranking over all grades happens locally in `npm run grades`; the page shows the five published numbers. Equal grades: baseline entries before newer ones (a new grade only enters by being better), then more credits, then module code, independent of file order. Failed, in-progress and pass-only (`"pass"`) entries are never ranked.
+- **View all courses:** a closed `<details>` under the academic record lists every passed entry (compulsory, then additional) with semester and credits, without grades.
+- **Identity and baseline:** each entry has its transcript module `code` (unique; a repeated code is rejected, so an edit can never add credits twice). Entries with `"baseline": true` are exactly those of the latest official transcript; their number, compulsory count, graded and pass-only counts and credit sum must equal `official.entries`, `compulsory`, `graded`, `passOnly` and `ects` (checked).
+- **Credits:** `official.ects` plus the credits of passed entries without `baseline` ("added since"). When a new transcript arrives, the `official` numbers are updated and the new entries marked `baseline`, which moves their credits into the official total.
+- **Average:** always `official.average`, never recalculated from the file (the university's weighting is not reproduced here). New results are labelled "new", with a note that the official average does not include them.
+- **Dates:** "Figures as of …" and Classic's "ECTS Earned · …" come from `official.date`, formatted for each language (ChiShona keeps English month names, as its translation does).
+
+`index.html` keeps a dated snapshot of these figures (November 2026). Only visitors without JavaScript see it, or everyone if the data file cannot be loaded or is broken. Invalid single courses are left out, with the reason in the browser console and in `npm run check:data`. `npm run check:release` reminds you when the official figures are more than 6 months old.
+
+The data file holds the 26 passed entries of the Transcript of Records of 23 November 2026, as verified by the owner: 21 compulsory modules (107 ECTS) and 5 additional entries (16 ECTS), 22 graded and 4 pass-only, 123 ECTS, official average 2.0. **Grade privacy:** the repository and `courses.json` are public, so the file contains only the numbers of the five highlighted results. The other 17 graded entries say `"graded"`; their numbers live in the git-ignored `private/grades.json` and are used only by `npm run grades` (`scripts/grades.mjs`), which ranks all grades locally and writes the new top five into `courses.json`. The validator rejects more than five number grades. The transcript itself and the student registration number are never committed.
 
 Private working files (transcripts, old CVs, CV drafts, legal notes) belong in `private/`, which is git-ignored. The repository is public, so never commit an official transcript.
 
@@ -241,7 +263,7 @@ All fonts are served from `assets/fonts/` (`assets/css/fonts.css`), so visitors'
 ```
 index.html                 home page (one document, four designs)
 projects/*/index.html      case studies (projects/*/media: real screenshots)
-impressum/, datenschutz/   legal pages (German, drafts until legalPagesComplete)
+impressum/, datenschutz/   legal pages (German; incomplete without a postal address, legalPagesComplete stays false)
 404.html                   GitHub Pages "not found" page (root-absolute paths)
 assets/css/base.css        shared: content switching, logo, Appearance dialog, mobile menu
 assets/css/editorial.css   Thoughtful, Modern, Creative
@@ -251,6 +273,13 @@ assets/js/site-config.js   owner settings
 assets/js/theme.js         theme selection (runs before first paint)
 assets/js/site.js          dialog, menu, CV/XING, mail composer, reveal effects
 assets/js/analytics.js     GoatCounter loader + consent (off unless fully configured)
+assets/js/academic.js      courses.json → Learning cards, strongest results, credits (validation shared with Node)
+assets/js/github-projects.js  "More from GitHub": eligibility, ranking, weekly rotation, safe rendering
+assets/data/courses.json   the single source for academic results (see MAINTENANCE.md)
+scripts/check-data.mjs     npm run check:data · scripts/grades.mjs  npm run grades (private grades → public top five)
+tests/fixtures/github-repos.json  public repository list used to answer the GitHub API in tests
+.github/workflows/check.yml  checks every push on GitHub (data, translations, unit tests)
+MAINTENANCE.md             owner guide for routine updates
 assets/css/fonts.css       self-hosted fonts (generated) · assets/fonts/*.woff2
 scripts/serve.mjs          local preview server
 scripts/release-check.mjs  npm run check:release · scripts/analytics-report.mjs  npm run stats
@@ -265,8 +294,8 @@ Theme-specific wording uses `data-for="…"`, e.g. `<span data-for="classic">…
 Work happens on a feature branch. Nothing is live until it is merged into `main`.
 
 ```bash
-git push -u origin feat/portfolio-four-themes
-gh pr create --base main --title "Four-theme portfolio" --body-file <description>
+git push -u origin <feature-branch>
+gh pr create --base main --title "<title>" --body-file <description>
 # review → merge → GitHub Pages publishes main automatically
 ```
 
@@ -275,4 +304,6 @@ gh pr create --base main --title "Four-theme portfolio" --body-file <description
 - Visitors with JavaScript disabled see the design named in the `<html data-theme>` attribute, and the Appearance button is hidden.
 - The Classic contact form opens the visitor's own email app (`mailto:`). Nothing is sent by the website itself.
 - All seven font families are declared on every page, but browsers only download the files the active design uses (served from this site).
+- "More from GitHub" is loaded by the visitor's browser from GitHub's public API when the section comes near the screen (described in the privacy policy, section 6). Without a token GitHub allows 60 requests per hour per IP address; beyond that, or offline, no cards are shown, only a note and the GitHub profile link (no saved copy, so a repository hidden with `portfolio-hide` can never reappear from an old list).
+- Visitors without JavaScript see the dated academic snapshot written in `index.html`, not newer entries from `courses.json`.
 - Visitor statistics are prepared but off; see "Visitor statistics". Ad blockers may block GoatCounter, so numbers are a lower bound.

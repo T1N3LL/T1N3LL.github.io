@@ -16,7 +16,7 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const LANGS = ['en', 'de', 'sn', 'fr', 'es'];
 export const PAGES = ['index.html', '404.html', 'impressum/index.html', 'datenschutz/index.html',
   ...readdirSync(join(ROOT, 'projects')).sort().map((d) => `projects/${d}/index.html`)];
-export const JS_FILES = ['assets/js/site.js', 'assets/js/analytics.js', 'assets/js/i18n.js'];
+export const JS_FILES = ['assets/js/site.js', 'assets/js/analytics.js', 'assets/js/i18n.js', 'assets/js/academic.js', 'assets/js/github-projects.js'];
 
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 const RAW = new Set(['script', 'style']);

@@ -25,6 +25,8 @@
   <script src="assets/js/theme.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/academic.js" defer></script>
+  <script src="assets/js/github-projects.js" defer></script>
   <script src="assets/js/analytics.js" defer></script>
 </head>
 <body data-page-path="">
@@ -198,6 +200,14 @@
             </div>
           </article>
         </div>
+
+        <section class="github-more" data-github-projects aria-labelledby="github-more-title">
+          <h3 class="github-more-title" id="github-more-title" data-i18n="more-from-github">More from GitHub</h3>
+          <p class="github-more-intro" data-i18n="other-public-repositories-picked-automatically-from">Other public repositories, picked automatically from my GitHub profile. The selection changes every week.</p>
+          <ul class="repo-grid" hidden></ul>
+          <p class="github-more-note" data-github-note hidden></p>
+          <a class="text-link github-more-link" href="https://github.com/T1N3LL" target="_blank" rel="noopener noreferrer" data-i18n="browse-all-repositories-on-github">Browse all repositories on GitHub <span class="arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+        </section>
       </div>
     </section>
 
@@ -224,7 +234,7 @@
         </div>
         <ul class="about-stats">
           <li class="stat-card"><span class="stat-num" translate="no">TH</span><span class="stat-label" data-i18n="aschaffenburg-student">Aschaffenburg Student</span></li>
-          <li class="stat-card"><span class="stat-num">123</span><span class="stat-label" data-i18n="ects-earned-nov-2026">ECTS Earned · Nov 2026</span></li>
+          <li class="stat-card"><span class="stat-num" data-academic="ects-stat">123</span><span class="stat-label" data-i18n="ects-earned-nov-2026" data-academic="ects-stat-label">ECTS Earned · Nov 2026</span></li>
           <li class="stat-card"><span class="stat-num" translate="no">UX/UI</span><span class="stat-label" data-i18n="design-focused">Design Focused</span></li>
           <li class="stat-card"><span class="stat-num" data-i18n="agile">Agile</span><span class="stat-label" data-i18n="methodology-trained">Methodology Trained</span></li>
         </ul>
@@ -269,22 +279,23 @@
             <p class="section-description" data-for="thoughtful modern creative" data-i18n="the-disciplines-behind-my-projects-from-university">The disciplines behind my projects, from university coursework at TH Aschaffenburg.</p>
           </div>
         </div>
-        <ol class="learning-grid reveal">
-          <li class="learning-card"><span class="learning-number">01<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="programming-data-structures">Programming &amp; Data Structures</h3><p lang="en" translate="no">Foundations of Programming Technologies (Java), Object-Oriented Concepts, Data Structures and Algorithms</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
-          <li class="learning-card"><span class="learning-number">02<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="software-engineering-architecture">Software Engineering &amp; Architecture</h3><p lang="en" translate="no">Software Architecture and Design Patterns, Agile Development Methodologies, Requirements Engineering and Usability</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
-          <li class="learning-card"><span class="learning-number">03<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="web-design-multimedia">Web, Design &amp; Multimedia</h3><p lang="en" translate="no">Multimedia (CSS, HTML), Human Computer Interaction</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
-          <li class="learning-card"><span class="learning-number">04<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="systems-hardware">Systems &amp; Hardware</h3><p lang="en" translate="no">Operating Systems and Networks, Parallel and Distributed Systems, IT Hardware (Raspberry Pi)</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
-          <li class="learning-card"><span class="learning-number">05<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="data-theory">Data &amp; Theory</h3><p lang="en" translate="no">Data Science: Foundation of AI (Python), Databases (SQL), Theoretical Computer Science, Mathematics I &amp; II</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
-          <li class="learning-card"><span class="learning-number">06<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="tools-business">Tools &amp; Business</h3><p lang="en" translate="no">Foundations of Software Engineering (Godot), Business Administration (Fiori Launchpad), Project Management, Collaboration, Quality and Test</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
+        <ol class="learning-grid reveal" data-academic="learning">
+          <li class="learning-card"><span class="learning-number">01<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="programming-data-structures">Programming &amp; Data Structures</h3><p lang="en" translate="no">Foundations of Programming Technologies (Java), Object-oriented Concepts, Data Structures and Algorithms</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
+          <li class="learning-card"><span class="learning-number">02<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="software-engineering-architecture">Software Engineering &amp; Architecture</h3><p lang="en" translate="no">Requirements Engineering and Usability, Agile Development Methodologies, Software Architecture and Design Patterns</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
+          <li class="learning-card"><span class="learning-number">03<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="web-design-multimedia">Web, Design &amp; Multimedia</h3><p lang="en" translate="no">Multimedia Technology (CSS, HTML), Human Computer Interaction</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
+          <li class="learning-card"><span class="learning-number">04<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="systems-hardware">Systems &amp; Hardware</h3><p lang="en" translate="no">Foundations of IT-Hardware (Raspberry Pi), Operating Systems and Networks, IT Security, Parallel and Distributed Systems</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
+          <li class="learning-card"><span class="learning-number">05<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="data-theory">Data &amp; Theory</h3><p lang="en" translate="no">Mathematics I, Mathematics II, Theoretical Computer Science, Databases (SQL), Data Science: Foundation of AI (Python)</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
+          <li class="learning-card"><span class="learning-number">06<span data-for="thoughtful modern creative"> /</span></span><div class="course-info"><h3 data-i18n="tools-business">Tools &amp; Business</h3><p lang="en" translate="no">Project Management, Foundations of Software Engineering (Godot), Collaboration, Quality and Test, Business Administration (Fiori Launchpad)</p></div><span class="course-badge badge-done" data-for="classic" data-i18n="completed">completed</span></li>
         </ol>
         <div class="academic-record reveal" data-academic-asof="2026-11">
           <dl>
             <div class="academic-fact academic-fact--wide"><dt data-i18n="programme">Programme</dt><dd data-i18n="bachelor-s-in-software-design-international-th">Bachelor's in Software Design International · TH Aschaffenburg · since 2024, in progress</dd></div>
-            <div class="academic-fact"><dt data-i18n="credits">Credits</dt><dd data-i18n="123-ects-earned"><strong>123</strong> ECTS earned</dd></div>
-            <div class="academic-fact"><dt data-i18n="current-average">Current average</dt><dd><strong>2.0</strong> <span class="academic-note" data-i18n="german-scale-1-0-best">German scale, 1.0 = best</span></dd></div>
-            <div class="academic-fact academic-fact--full"><dt data-i18n="strongest-results">Strongest results</dt><dd lang="en" translate="no">Foundations of Programming Technologies 1.0 · Mathematics II 1.0 · Data Structures and Algorithms 1.3 · Software Architecture and Design Patterns 1.3 · Agile Development Methodologies 1.3</dd></div>
+            <div class="academic-fact"><dt data-i18n="credits">Credits</dt><dd data-i18n="123-ects-earned" data-academic="ects"><strong>123</strong> ECTS earned</dd></div>
+            <div class="academic-fact"><dt data-i18n="current-average">Current average</dt><dd><strong data-academic="average">2.0</strong> <span class="academic-note" data-i18n="german-scale-1-0-best">German scale, 1.0 = best</span><span class="academic-note" data-academic="average-note" hidden></span></dd></div>
+            <div class="academic-fact academic-fact--full" data-academic="top"><dt data-i18n="strongest-results">Strongest results</dt><dd lang="en" translate="no">Foundations of Programming Technologies 1.0 · Mathematics II 1.0 · Agile Development Methodologies 1.3 · Data Structures and Algorithms 1.3 · Software Architecture and Design Patterns 1.3</dd></div>
           </dl>
-          <p class="academic-asof" data-i18n="figures-as-of-november-2026">Figures as of November 2026.</p>
+          <p class="academic-asof" data-i18n="figures-as-of-november-2026" data-academic="asof">Figures as of November 2026.</p>
+          <details class="all-courses" data-academic="all" hidden><summary></summary><div class="all-courses-body"></div></details>
         </div>
       </div>
     </section>

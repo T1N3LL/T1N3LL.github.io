@@ -584,6 +584,31 @@ h2 {
 }
 .academic-note { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 0.25rem; }
 .academic-asof { margin: 1rem 0 0; color: var(--muted); font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; }
+.academic-new { color: var(--accent3); font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.all-courses { margin-top: 0.75rem; }
+.all-courses summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--accent); }
+.all-courses-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.4rem 2.5rem; margin-top: 0.4rem; }
+.all-courses-title { margin: 0.5rem 0; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent3); }
+.all-courses-list { list-style: none; }
+.all-courses-list li { display: grid; gap: 0.15rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.84rem; line-height: 1.5; }
+.all-courses-name { min-width: 0; color: var(--text); overflow-wrap: anywhere; }
+.all-courses-meta { color: var(--muted); font-size: 0.78rem; }
+.all-courses summary::after { content: "↓" / ""; margin-left: 0.4rem; }
+.all-courses[open] summary::after { content: "↑" / ""; }
+
+/* "More from GitHub" (shared markup with the editorial designs) */
+.github-more { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.github-more-title { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--heading); margin-bottom: 0.5rem; }
+.github-more-intro { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1.25rem; max-width: 62ch; }
+.repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; list-style: none; margin-bottom: 1.25rem; }
+.repo-card { display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem 1.4rem; transition: border-color 0.3s ease; }
+.repo-card:hover { border-color: rgba(56, 189, 248, 0.4); }
+.repo-language { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent3); }
+.repo-name { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--heading); overflow-wrap: anywhere; }
+.repo-description { flex: 1; font-size: 0.85rem; line-height: 1.6; color: var(--muted); overflow-wrap: break-word; }
+.repo-link { align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+.repo-link:hover { border-color: var(--accent); }
+.github-more-note { color: var(--muted); font-size: 0.78rem; margin-bottom: 1rem; }
 
 /* ─── PROJECTS ─── */
 #work { background: var(--bg); }
