@@ -89,7 +89,7 @@ Then publish the change: commit `courses.json` on a new branch and open a pull r
 
 **Changing a grade** (e.g. after a retake): `npm run grades -- set <code> <new grade>`. Never add a second entry for the same code; the check rejects it, so credits are never counted twice.
 
-**Keep `private/grades.json` safe.** It is the only complete list of your grades in this project. Back it up privately (not in the repository). If it is lost, re-enter the grades from your transcript with `npm run grades -- set`.
+**Keep `private/grades.json` safe.** It is the only complete list of your grades in this project. Back it up privately (not in the repository). If it is lost, re-enter the grades from your transcript with `npm run grades -- set`. The helper refuses to change `courses.json` while the file is missing or any graded course has no recorded number, and lists the missing ones, so it never ranks from incomplete data.
 
 **Typical messages**
 - `Privacy: courses.json contains 6 number grades…` A grade number was typed into the file. Change it back to `"graded"` and use `npm run grades`.

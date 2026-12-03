@@ -314,3 +314,28 @@ test('npm run check:data reports a JSON typo with its line and column', async ()
   assert.match(parseJson(broken, 'courses.json').error, /^courses\.json is not valid JSON at line 3, column 3: .*missing or extra comma/);
   assert.deepEqual(checkCourses(read('assets/data/courses.json')).errors, []);
 });
+
+test('helper refuses to publish from a missing or incomplete private grade history (courses.json untouched)', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'grades-'));
+  const coursesFile = path.join(dir, 'courses.json'), privateFile = path.join(dir, 'grades.json');
+  const original = JSON.stringify(DATA);
+  fs.writeFileSync(coursesFile, original);
+  const env = Object.assign({}, process.env, { GRADES_COURSES_FILE: coursesFile, GRADES_PRIVATE_FILE: privateFile });
+  const run = (...args) => execFileSync(process.execPath, [path.join(ROOT, 'scripts/grades.mjs'), ...args], { cwd: ROOT, env, encoding: 'utf8', stdio: 'pipe' });
+  const refuses = (args, re) => assert.throws(() => run(...args), (e) => re.test(String(e.stderr)));
+  try {
+    // 1. No private file at all.
+    refuses([], /private\/grades\.json was not found, so your full grade history is unknown/);
+    assert.equal(fs.readFileSync(coursesFile, 'utf8'), original);
+    // 2. Starting again from scratch with one grade: it is recorded, but nothing is published while others are missing.
+    refuses(['set', '7122099', '1.0'], /No course with code "7122099"/);
+    refuses(['set', '7122121', '1.7'], /Not published: no private grade is recorded for 16 graded course\(s\):[\s\S]*7122001 \(Mathematics I\)[\s\S]*courses\.json was not changed/);
+    assert.equal(fs.readFileSync(coursesFile, 'utf8'), original);
+    assert.equal(JSON.parse(fs.readFileSync(privateFile, 'utf8'))['7122121'], 1.7, 'the grade entered is kept privately');
+    // 3. A private file missing one hidden grade.
+    const partial = synthetic(); delete partial['7122001'];
+    fs.writeFileSync(privateFile, JSON.stringify(partial));
+    refuses([], /Not published: no private grade is recorded for 1 graded course\(s\):\s+7122001 \(Mathematics I\)/);
+    assert.equal(fs.readFileSync(coursesFile, 'utf8'), original);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
