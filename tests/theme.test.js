@@ -45,6 +45,7 @@ test('published default in site-config.js is a valid theme', () => {
   new Function('window', src)(sandbox.window);
   const cfg = sandbox.window.SITE_CONFIG;
   assert.ok(theme.isTheme(cfg.defaultTheme), `defaultTheme "${cfg.defaultTheme}" must be one of ${theme.THEMES.join(', ')}`);
+  assert.equal(cfg.defaultTheme, 'modern', 'Modern is the published default design');
   assert.ok(cfg.xingUrl === '' || /^https:\/\/(www\.)?xing\.com\//.test(cfg.xingUrl), 'xingUrl must be empty or a https://www.xing.com/ URL');
   assert.equal(typeof cfg.cvPath, 'string');
 });

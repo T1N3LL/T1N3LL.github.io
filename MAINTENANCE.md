@@ -153,7 +153,7 @@ The download buttons appear automatically whenever that file exists.
 ## Default design and language
 
 Open `assets/js/site-config.js` and change:
-- `defaultTheme`: `'thoughtful'`, `'modern'`, `'creative'` or `'classic'`. Also change `data-theme="…"` on the first `<html>` line of each page (only used by visitors without JavaScript).
+- `defaultTheme`: `'thoughtful'`, `'modern'` (current default), `'creative'` or `'classic'`. Also change `data-theme="…"` on the first `<html>` line of each page and the `<meta name="theme-color">` value to the matching colour from `THEME_COLOR` in `assets/js/theme.js` (only used before JavaScript runs, or without it). `npm test` checks that they match.
 - `defaultLanguage`: `'en'`, `'de'`, `'sn'`, `'fr'` or `'es'`.
 
 Visitors who chose a design or language themselves keep their own choice.

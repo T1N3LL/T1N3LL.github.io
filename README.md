@@ -5,12 +5,12 @@ Plain HTML, CSS and JavaScript: no framework, no build step, no runtime dependen
 
 **Routine updates (grades, projects, CV, settings) are explained step by step in [MAINTENANCE.md](MAINTENANCE.md).** This README covers the technical details.
 
-The same content can be viewed in **four designs**:
+The same content can be viewed in **four designs**. **Modern** is the published default:
 
 | Key          | Design                                                                 |
 |--------------|------------------------------------------------------------------------|
 | `thoughtful` | Warm editorial: split hero with illustration, card grid, Fraunces serif |
-| `modern`     | Engineering spec sheet: navy grid hero with a profile panel, numbered project index, table grids, Space Grotesk |
+| `modern`     | **Published default.** Engineering spec sheet: navy grid hero with a profile panel, numbered project index, table grids, Space Grotesk |
 | `creative`   | Sketchbook: centred poster hero with stickers, tilted ribbon, project collage, sticky notes |
 | `classic`    | **The original dark 2026 portfolio** (first version of this site), preserved |
 
@@ -69,7 +69,7 @@ Browser tests never call the real GitHub API: `tests/lib/browser.mjs` blocks it 
   1. `?theme=…` in the URL (a shared link always wins)
   2. a design opened from a link earlier in the same tab, so it survives visiting a case study and coming back
   3. the visitor's own choice (saved in their browser's `localStorage`, key `rinell-portfolio-theme`)
-  4. `defaultTheme` from `site-config.js`
+  4. `defaultTheme` from `site-config.js` (currently `'modern'`)
 - The **Appearance** button opens the design picker. It changes only what that visitor sees. It is **not** an admin panel and cannot change the site for anyone else.
   - "Copy link to this design" copies the current URL with `?theme=…`.
   - "Use published default" removes the visitor's saved choice and the `?theme` parameter.
@@ -78,7 +78,7 @@ Browser tests never call the real GitHub API: `tests/lib/browser.mjs` blocks it 
 ### Change the published default (for everyone)
 
 1. Edit `defaultTheme` in `assets/js/site-config.js`, e.g. `defaultTheme: 'classic'`.
-2. Optional: change `data-theme="thoughtful"` on the `<html>` tag of each page to match. This only matters for visitors with JavaScript disabled.
+2. Change `data-theme="modern"` on the `<html>` tag of each page to match, and the initial `<meta name="theme-color">` to that design's colour from `THEME_COLOR` in `assets/js/theme.js`. Without JavaScript these are all a visitor gets; `npm test` fails if a page does not match `defaultTheme`.
 3. Commit, open a PR, merge to `main`. GitHub Pages redeploys within a minute or two.
 
 Visitors who already picked a design themselves keep their own choice until they press "Use published default".

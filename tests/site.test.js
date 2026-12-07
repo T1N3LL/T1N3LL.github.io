@@ -19,6 +19,8 @@ function htmlFiles(dir = ROOT) {
     return e.name.endsWith('.html') ? [full] : [];
   });
 }
+const CONFIG = (() => { const w = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'assets', 'js', 'site-config.js'), 'utf8'))(w); return w.SITE_CONFIG; })();
+const { THEME_COLOR } = require('../assets/js/theme.js');
 const pages = htmlFiles().map((file) => ({ file, rel: path.relative(ROOT, file), html: fs.readFileSync(file, 'utf8') }));
 const tags = (html, name) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'gi'))].map((m) => m[0]);
 const attr = (tag, name) => { const m = tag.match(new RegExp(`\\s${name}="([^"]*)"`, 'i')); return m ? m[1] : null; };
@@ -79,6 +81,8 @@ for (const page of pages) {
   test(`${page.rel}: theme system is wired up and content variants are valid`, () => {
     const h = page.html;
     assert.match(h, /<html[^>]*\sdata-theme="(thoughtful|modern|creative|classic)"/);
+    assert.equal(attr(tags(h, 'html')[0], 'data-theme'), CONFIG.defaultTheme, 'no-JS data-theme must match the published default in site-config.js');
+    assert.equal(attr(tags(h, 'meta').find((t) => attr(t, 'name') === 'theme-color'), 'content'), THEME_COLOR[CONFIG.defaultTheme], 'initial theme-color must match the published default');
     const order = ['site-config.js', 'theme.js', 'site.js'].map((s) => h.indexOf(s));
     assert.ok(order.every((i) => i > 0) && order[0] < order[1] && order[1] < order[2], 'config → theme → site script order');
     assert.ok(h.indexOf('data-theme-family="classic"') < h.indexOf('theme.js'), 'theme.js must come after the theme stylesheets');
