@@ -8,9 +8,9 @@ window.SITE_CONFIG = {
    * What every visitor sees until they pick a design themselves or open a ?theme= link.
    * One of: 'thoughtful' | 'modern' | 'creative' | 'classic'
    * (If you change it, also update data-theme="…" on the <html> tag of each page,
-   * which is only used by visitors who have JavaScript turned off.)
+   * and the <meta name="theme-color"> value, which are only used before or without JavaScript.)
    */
-  defaultTheme: 'thoughtful',
+  defaultTheme: 'modern',
 
   /*
    * PUBLISHED DEFAULT LANGUAGE

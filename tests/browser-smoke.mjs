@@ -38,7 +38,7 @@ async function main() {
 
     // ── Published default ──
     await go('/');
-    check('no ?theme and no saved choice → published default (thoughtful)', (await theme()) === 'thoughtful');
+    check('no ?theme and no saved choice → published default (modern)', (await theme()) === 'modern');
 
     // ── Each theme renders distinctly ──
     const fingerprints = {};
@@ -113,13 +113,13 @@ async function main() {
     await go('/');
     await click('#open-studio');
     check('Appearance dialog opens as a modal', await evaluate("document.getElementById('studio-dialog').open && document.querySelectorAll('#studio-dialog input[name=portfolio-theme]').length === 4 && document.querySelectorAll('#studio-dialog input[name=portfolio-language]').length === 5"));
-    check('the current design is pre-selected in the dialog', await evaluate("document.querySelector('#studio-dialog input[value=thoughtful]').checked"));
-    await click('#studio-dialog input[value=modern]');
-    check('choosing Modern applies it immediately', (await theme()) === 'modern');
-    check('the choice is saved in this browser only (localStorage)', (await evaluate("localStorage.getItem('rinell-portfolio-theme')")) === 'modern');
+    check('the current design is pre-selected in the dialog', await evaluate("document.querySelector('#studio-dialog input[value=modern]').checked"));
+    await click('#studio-dialog input[value=thoughtful]');
+    check('choosing Thoughtful applies it immediately', (await theme()) === 'thoughtful');
+    check('the choice is saved in this browser only (localStorage)', (await evaluate("localStorage.getItem('rinell-portfolio-theme')")) === 'thoughtful');
     check('URL stays clean when it had no ?theme', (await evaluate('location.search')) === '');
     await go('/');
-    check('saved choice survives a reload', (await theme()) === 'modern');
+    check('saved choice survives a reload (not replaced by the Modern default)', (await theme()) === 'thoughtful');
 
     await go('/?theme=creative');
     check('a ?theme= link beats the saved choice', (await theme()) === 'creative');
@@ -134,7 +134,7 @@ async function main() {
     check('“Copy link to this design” produces a full URL with the theme', /Link copied: http:\/\/127\.0\.0\.1:\d+\/\?theme=classic/.test(status) || /Copy this link: http/.test(status), status);
 
     await click('#studio-dialog [data-reset]');
-    check('“Use published default” restores the default design', (await theme()) === 'thoughtful');
+    check('“Use published default” restores the default design', (await theme()) === 'modern');
     check('…removes the saved choice and the ?theme parameter', (await evaluate("localStorage.getItem('rinell-portfolio-theme') === null && sessionStorage.getItem('rinell-portfolio-theme-link') === null && location.search === ''")));
     await evaluate("document.getElementById('studio-dialog').close(); true");
 

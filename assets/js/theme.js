@@ -48,7 +48,7 @@
   }
   function defaultTheme() {
     var config = global.SITE_CONFIG || {};
-    return isTheme(config.defaultTheme) ? config.defaultTheme : 'thoughtful';
+    return isTheme(config.defaultTheme) ? config.defaultTheme : 'modern';
   }
 
   /* Switch on exactly one family stylesheet and mark the document. */
